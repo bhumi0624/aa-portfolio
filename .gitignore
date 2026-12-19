@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+
+# Private job application data synced from Obsidian vault (NEVER commit to public GitHub)
+public/data/tracker_private.json

@@ -1,0 +1,739 @@
+{
+  "en": {
+    "lang": "en",
+    "updated": "December 2026",
+    "updated_full": "December 19, 2026",
+    "date": "2026-12-19",
+    "labels": {
+      "title_tag": "Geologist • Data Analyst • Mineral Exploration",
+      "title_tag_bar": "Geologist | Data Analyst | Mineral Exploration",
+      "phone_label": "Phone",
+      "email_label": "Email",
+      "linkedin_label": "LinkedIn",
+      "github_label": "GitHub",
+      "location_label": "Location",
+      "domicile_label": "Domicile",
+      "contact_section": "Personal Contact",
+      "summary_title": "Professional Summary",
+      "summary_tech_title": "Professional Summary & Technology Stack",
+      "stack_label": "CORE TECH STACK",
+      "metrics_title": "Key Exploration & Data Metrics",
+      "experience_title": "Work Experience",
+      "experience_continued": "Work Experience (Continued)",
+      "education_title": "Education",
+      "training_title": "Training & Certifications",
+      "training_tech_title": "Professional Training & Certifications",
+      "skills_title": "Core Competencies",
+      "skills_core_title": "Core Skills",
+      "skills_tech_title": "Technical Skills",
+      "languages_title": "Languages",
+      "languages_section": "Languages & References",
+      "languages_core_title": "Language Proficiency",
+      "references_title": "References",
+      "references_note": "Available upon request",
+      "references_short": "References available upon request",
+      "references_pro": "Professional references available upon request.",
+      "page_prefix": "Page",
+      "page_of": "of",
+      "page_separator": "/",
+      "cv_footer": "Curriculum Vitae • Alan Afandi, S.T. • Updated December 2026",
+      "gpa_label": "GPA",
+      "thesis_label": "Thesis",
+      "training_col_name": "Program / Certification",
+      "training_col_provider": "Provider",
+      "training_col_year": "Year"
+    },
+    "personal": {
+      "name": "Alan Afandi, S.T.",
+      "photo": "3.jpg",
+      "phone": "[REDACTED_PHONE]",
+      "email": "alanafandi94@gmail.com",
+      "linkedin": "linkedin.com/in/alan-afandi-164b68129",
+      "linkedin_url": "https://www.linkedin.com/in/alan-afandi-164b68129/",
+      "github": "github.com/bhumi0624",
+      "github_url": "https://github.com/bhumi0624",
+      "location": "South Konawe, Southeast Sulawesi, Indonesia",
+      "location_short": "South Konawe, SE Sulawesi"
+    },
+    "summary": "Geologist with >6 years of experience in mineral exploration (nickel laterite, manganese) and resource analysis. Proven career progression from Geologist → Wellsite Geologist → Section Head Resource Development at a national-scale mining company. Combines classical geology expertise (mapping, core logging, resource estimation) with modern data science competencies (Python, PostgreSQL, Power BI, Advanced DAX, R) to create efficient, data-driven exploration solutions. Experienced in exploration database management, 3D geological modeling, and strategic dashboard development for reclamation and mining operations monitoring.",
+    "summary_modern": "Experienced Geologist with >6 years in mineral exploration (nickel laterite, manganese) and resource analysis. Proven career track from Geologist → Wellsite Geologist → Section Head Resource Development. Bridges field geology with modern data science capabilities (Python, PostgreSQL, Power BI, Advanced DAX, R) for data-driven exploration solutions.",
+    "summary_minimalis": "Geologist with >6 years of experience in mineral exploration (nickel laterite, manganese) and mineral resource analysis. Experienced across roles from Geologist, Wellsite Geologist, to Section Head Resource Development. Combines classical field geology skills (mapping, core logging, polygonal resource estimation) with modern data science competencies (Python, PostgreSQL, Power BI, Advanced DAX, R) to deliver efficient, analytics-driven exploration solutions.",
+    "summary_teknis": "Geologist with a >6-year track record blending nickel laterite and manganese exploration with modern mining computational data skills. Career progression from field Geologist to Section Head Resource Development. Specializing in exploration workflow automation, relational databases (PostgreSQL/Access), 3D modeling with Leapfrog/Surpac, and executive strategic dashboard engineering using Power BI and Advanced DAX.",
+    "key_metrics": [
+      {
+        "value": "26,082+ m",
+        "label": "Total Drilling"
+      },
+      {
+        "value": "995 Holes",
+        "label": "Exploration Holes"
+      },
+      {
+        "value": "98.5% – 100%",
+        "label": "Core Recovery"
+      },
+      {
+        "value": "28,240+",
+        "label": "Assay Database"
+      },
+      {
+        "value": "1,789 Ha",
+        "label": "Reclamation KPI"
+      }
+    ],
+    "tech_badges": [
+      "Python (Pandas, Jupyter)",
+      "PostgreSQL & SQL",
+      "Power BI & DAX",
+      "Power Pivot (Excel)",
+      "Leapfrog Geo 3D",
+      "ArcGIS & QGIS",
+      "Surpac",
+      "R Spatial",
+      "AI Exploration Workflows",
+      "KCMI & JORC Reporting"
+    ],
+    "experiences": [
+      {
+        "id": "exp1",
+        "title": "Freelance Geologist — Nickel Laterite Potential Mapping",
+        "title_short": "Freelance Geologist — Laterite Mapping",
+        "company": "Kafesy Consulting",
+        "location": "East Halmahera (Subaim – Buli)",
+        "location_short": "East Halmahera",
+        "date": "July – August 2026",
+        "date_short": "Jul – Aug 2026",
+        "type": "normal",
+        "bullets": [
+          "Conducted surface geological mapping and nickel laterite prospecting surveys across the Subaim – Buli corridor, East Halmahera.",
+          "Identified and characterized laterite profiles (limonite, saprolite, ultramafic bedrock) and geomorphological controls favoring nickel supergene enrichment.",
+          "Systematically recorded and managed field exploration data (GPS coordinates, outcrop descriptions, hand auger testing, and soil/rock sampling).",
+          "Prepared comprehensive technical reports including geological distribution maps, prospective laterite target delineations, and prioritized drilling recommendations."
+        ],
+        "bullets_short": [
+          "Surface geological mapping & nickel laterite prospecting surveys across Subaim – Buli.",
+          "Identification of laterite profiles (limonite, saprolite, bedrock) & enrichment controls.",
+          "Systematic field data collection (GPS, outcrops, hand auger, sampling).",
+          "Preparation of technical reports, geological distribution maps, and drill targeting."
+        ],
+        "bullets_teknis": [
+          "Mapping & Laterite Prospecting: Executed surface geological mapping and nickel laterite prospecting along the Subaim – Buli corridor to delineate concession targets.",
+          "Profile Zonation & Morphostructure: Characterized saprolite-limonite differentiation and morphostructural controls governing supergene nickel enrichment.",
+          "Spatial Data Digitization: Systematically integrated GPS points, hand auger test logs, outcrop descriptions, and rock/soil sample databases into GIS.",
+          "Target Delineation & Drill Prioritization: Produced technical reports featuring geological distribution maps and prioritized diamond core drilling grids."
+        ]
+      },
+      {
+        "id": "exp2",
+        "title": "Freelance Data Analyst — Integrated Reclamation Strategic Dashboard",
+        "title_short": "Freelance Data Analyst — Reclamation Dashboard",
+        "company": "Multi-Client: PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B (Perusahaan B)",
+        "company_short": "PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B",
+        "location": "",
+        "location_short": "",
+        "date": "May – June 2026",
+        "date_short": "May – Jun 2026",
+        "type": "normal",
+        "bullets": [
+          "Developed an Integrated Reclamation Strategic Dashboard (Perusahaan A & Perusahaan B) — an automated operational management platform for real-time monitoring of physical and financial progress across 1,789.70 hectares of mine reclamation area.",
+          "Designed Executive & Operational Strategic dashboards using Power Pivot (Excel) and Advanced DAX, leveraging AI Tools for data cleaning automation, predictive algorithm formulation, and technical documentation.",
+          "Delivered immediate KPI visibility for management — real-time tracking of mine reclamation guarantee (Jamrek) compliance targets and consolidated progress (Target: 37.45%).",
+          "Provided early detection of Trend Gap (reclamation area deficit) and remaining cost forecasting (Forecast COGS) integrating market price benchmarks, inflation variables, and FIFO stock inventory logic.",
+          "Synchronized team operational capacity with target schedules using dynamic algorithms to ensure on-schedule achievement of annual reclamation targets (December 31, 2026)."
+        ],
+        "bullets_short": [
+          "Developed automated platform monitoring real-time reclamation across 1,789.70 hectares.",
+          "Designed executive dashboards using Power Pivot & Advanced DAX.",
+          "Instant KPI visibility for reclamation guarantee (Jamrek) compliance and progress.",
+          "Early warning of deficit area trends & remaining cost forecasting (COGS) with FIFO logic."
+        ],
+        "bullets_teknis": [
+          "Dashboard Architecture: Engineered automated operational platform monitoring physical and financial reclamation progress across 1,789.70 hectares in real time.",
+          "Computational Modeling: Formulated Advanced DAX metrics in Power Pivot (Excel) leveraging AI workflows for data cleansing and predictive models.",
+          "Financial & Inventory Analytics: Quantified area backlog trends and remaining cost projections (COGS) factoring in inflation and FIFO stock movement.",
+          "Operational Synchronization: Built dynamic resource-balancing algorithms aligning team capacity against the December 31, 2026 target."
+        ]
+      },
+      {
+        "id": "cb",
+        "title": "Career Break — Family Caregiving & Professional Self-Development",
+        "title_short": "Career Break",
+        "company": "",
+        "location": "",
+        "date": "December 2024 – May 2026",
+        "date_short": "Dec 2024 – May 2026",
+        "type": "career_break",
+        "bullets": [
+          "Family Caregiving: Dedicated time to assist and care for an ailing parent.",
+          "Professional Self-Development: Upskilled in data analytics, spatial programming (Python, R, PostgreSQL), implicit modeling and geostatistics, and modern AI tool integration for exploration workflows.",
+          "Active Career Transition: Engaged in professional networking and evaluated strategic consulting and industry opportunities."
+        ],
+        "short_description": "Dedicated to caring for an ailing parent, upskilling in computational geology (Python, R, implicit modeling), and evaluating new career opportunities.",
+        "short_description_teknis": "Caregiving for family, intensive upskilling in mining data science (Python, PostgreSQL, implicit modeling), and actively exploring strategic career opportunities.",
+        "short_description_minimalis": "Assisted in caring for an ailing parent, deepened competencies in geological data analytics & implicit modeling, and evaluated new professional opportunities."
+      },
+      {
+        "id": "exp3",
+        "title": "Section Head Resource Development",
+        "title_short": "Section Head Resource Development",
+        "company": "PT. Perusahaan A & PT. Perusahaan B",
+        "company_short": "PT. Perusahaan A",
+        "location": "Multi-Site (Wulu, Central Buton & Dongkala, Bombana)",
+        "location_short": "Central Buton",
+        "date": "January 2022 – December 2024",
+        "date_short": "Jan 2022 – Dec 2024",
+        "type": "normal",
+        "bullets": [
+          "Managed simultaneous exploration programs for 2 companies (Perusahaan A & Perusahaan B) across 2 sites, encompassing 995 drill holes, 28,240 samples, and 26,082.45 meters of drilling with an average core recovery of 98.5%.",
+          "Led a cross-site exploration team of 6 Geologists and 6 drilling rigs (totaling >48 personnel), coordinating with survey supervisors and surveyors.",
+          "Processed and visualized exploration data using ArcGIS and Leapfrog, producing geological models that improved resource confidence.",
+          "Identified potential areas for mineral resource development, contributing to new exploration targets.",
+          "Prepared drilling plans and presented periodic reports (weekly, monthly, quarterly, annual) to support strategic decision-making.",
+          "Managed an integrated exploration database across 2 company entities using PostgreSQL and Microsoft Access, improving data access efficiency and accuracy.",
+          "Contributed to research and development (R&D) of exploration data management systems."
+        ],
+        "bullets_short": [
+          "Directed multi-site exploration drilling campaigns (995 drill holes, 26,000+ m) leading 48+ personnel.",
+          "Geological 3D modeling and visualization using ArcGIS and Leapfrog.",
+          "Drill planning and periodic executive reporting for strategic decision-making.",
+          "Exploration database engineering utilizing PostgreSQL & MS Access."
+        ],
+        "bullets_teknis": [
+          "Massive Drilling Campaign Oversight: Directed simultaneous exploration programs across 2 concessions (Perusahaan A & Perusahaan B) comprising 995 drill holes, 26,082.45 m drilled, and 28,240 samples with an average core recovery of 98.5%.",
+          "3D Geological Modeling & Resources: Constructed 3D implicit geological models and domain wireframes using Leapfrog Geo and ArcGIS, elevating resource classification confidence.",
+          "Relational Database Engineering: Architected and maintained centralized multi-concession databases using PostgreSQL and MS Access, enforcing integrity across collar, survey, assay, and lithology tables.",
+          "Cross-Site Leadership & Statutory Compliance: Led >48 personnel (6 site geologists, survey teams, 6 drilling rigs), authored drilling procedures, and compiled statutory RKAB and executive reports."
+        ]
+      },
+      {
+        "id": "exp4",
+        "title": "Wellsite Geologist",
+        "title_short": "Wellsite Geologist",
+        "company": "PT. Perusahaan A",
+        "company_short": "PT. Perusahaan A",
+        "location": "Wulu Site, Central Buton",
+        "location_short": "Central Buton",
+        "date": "January 2021 – January 2022",
+        "date_short": "Jan 2021 – Jan 2022",
+        "type": "normal",
+        "bullets": [
+          "Supervised exploration drilling operations, managing 218 drill holes totaling 3,896.9 meters of drilling and 4,374 samples, achieving an average core recovery of 99.56% – 100%.",
+          "Conducted pre-drilling mapping to support exploration and drilling activities, ensuring drill target accuracy.",
+          "Performed systematic core logging for geological data collection from drilling results.",
+          "Prepared detailed daily drilling operation reports as a basis for decision-making."
+        ],
+        "bullets_short": [
+          "Pre-drilling mapping and on-site operational supervision of exploration rigs.",
+          "Systematic core logging and daily geological drilling reporting."
+        ],
+        "bullets_teknis": [
+          "Drill Rig Operations & HSE: Supervised diamond drilling across 218 holes (totaling 3,896.9 m) and 4,374 samples, sustaining a record core recovery of 99.56% – 100% with zero LTI.",
+          "High-Precision Core Logging & QA/QC: Executed high-resolution laterite logging, collar survey verifications, QA/QC sample insertion, and standardized daily geological drill logs."
+        ]
+      },
+      {
+        "id": "exp5",
+        "title": "Geologist",
+        "title_short": "Geologist",
+        "company": "PT. Map Surveillances",
+        "company_short": "PT. Map Surveillances",
+        "location": "Hybrid, Southeast Sulawesi",
+        "location_short": "SE Sulawesi",
+        "date": "February 2020 – October 2020",
+        "date_short": "Feb 2020 – Oct 2020",
+        "type": "normal",
+        "bullets": [
+          "Conducted desk assessments of IUP (Mining Business License) areas to evaluate mineral potential based on secondary data: satellite imagery, regional geological maps, and previous exploration reports.",
+          "Performed preliminary geological interpretation to develop more effective exploration plans.",
+          "Executed geological mapping and evaluation of nickel laterite potential.",
+          "Prepared exploration reports according to geological reporting standards and provided recommendations for subsequent stages."
+        ],
+        "bullets_short": [
+          "IUP desk assessment, satellite imagery interpretation, and nickel laterite mapping."
+        ],
+        "bullets_teknis": [
+          "IUP Desk Study & Prospectivity Analysis: Assessed nickel laterite prospectivity utilizing satellite imagery interpretation, terrain morphometrics, and regional exploration syntheses.",
+          "Field Geological Mapping: Conducted ground-truthing outcrop mapping and authored standardized mineral prospectivity evaluation reports."
+        ]
+      },
+      {
+        "id": "exp6",
+        "title": "Geologist",
+        "title_short": "Geologist",
+        "company": "PT. Map Surveillances",
+        "company_short": "PT. Map Surveillances",
+        "location": "Kanawa Site, Buton",
+        "location_short": "Buton",
+        "date": "October 2019 – February 2020",
+        "date_short": "Oct 2019 – Feb 2020",
+        "type": "normal",
+        "bullets": [
+          "Conducted IUP area desk assessments and preliminary geological interpretations based on secondary exploration data.",
+          "Executed field geological mapping to delineate and evaluate manganese mineral occurrences.",
+          "Prepared exploration reports according to geological reporting standards with follow-up recommendations.",
+          "Supervised production operations and prepared daily operational activity reports."
+        ],
+        "bullets_short": [
+          "Manganese resource evaluation and open-pit mining production supervision."
+        ],
+        "bullets_teknis": [
+          "Manganese Ore Delineation: Evaluated manganese mineral occurrences through literature review, surface outcrop mapping, and field assay sampling.",
+          "Mine Production Supervision & Reconciliation: Monitored daily open-pit manganese extraction operations and prepared pit geological production reports."
+        ]
+      }
+    ],
+    "education": {
+      "degree": "Bachelor of Geological Engineering (S.T.)",
+      "university": "Halu Oleo University",
+      "year": "2012 – 2018",
+      "gpa": "3.50 / 4.00",
+      "thesis": "Interpretation of Geological Structures and Surface Temperature Patterns and Their Correlation with Geothermal Manifestations in the Buranga Area, North Buton Regency Based on Landsat 8 Satellite Imagery",
+      "thesis_short": "Correlation of Structure & Surface Temperature with Buranga Geothermal via Landsat 8.",
+      "thesis_teknis": "Structural & Surface Temperature Analysis of Buranga Geothermal System Using Landsat 8 Imagery."
+    },
+    "trainings": [
+      {
+        "name": "Implicit Modelling, Geostatistics & Resources Estimation — Case Study: Nickel Laterite",
+        "name_short": "Implicit Modelling & Geostatistics",
+        "provider": "BAPETA",
+        "year": 2024
+      },
+      {
+        "name": "Strategic Exploration: Budgeting and Decision-Making Essentials",
+        "name_short": "Strategic Exploration: Budgeting",
+        "provider": "Pitindo Training",
+        "year": 2024
+      },
+      {
+        "name": "Statistics Fundamental for Data Analysis",
+        "name_short": "Statistics for Data Analysis",
+        "provider": "Sadasa Academy",
+        "year": 2024
+      },
+      {
+        "name": "R and Spatial Data Manipulation",
+        "name_short": "R & Spatial Data Manipulation",
+        "provider": "GeoSoftware Online Course",
+        "provider_short": "GeoSoftware Course",
+        "year": 2022
+      },
+      {
+        "name": "Technical Reporting Workshop — KCMI & JORC",
+        "name_short": "Technical Reporting KCMI/JORC",
+        "provider": "Eduwoo",
+        "year": 2022
+      }
+    ],
+    "skills": [
+      {
+        "category": "Geology & Exploration",
+        "category_short": "Geology & Exploration",
+        "description": "Geological mapping, core logging, resource estimation (polygonal, 3D implicit modeling & geostatistics fundamentals), nickel laterite & manganese evaluation, target prospecting",
+        "description_short": "Geological mapping, core logging, polygonal & 3D implicit estimation, laterite Ni & Mn."
+      },
+      {
+        "category": "GIS & 3D Modeling",
+        "category_short": "GIS & 3D Modeling",
+        "description": "ArcGIS, Leapfrog, Surpac, exploration data processing & analysis, spatial data manipulation with R",
+        "description_short": "ArcGIS, Leapfrog, Surpac, spatial data manipulation with R."
+      },
+      {
+        "category": "Data & Databases",
+        "category_short": "Data Analytics & SQL",
+        "description": "Python (Jupyter), PostgreSQL, Microsoft Access, Power BI, Advanced DAX, Power Pivot (Excel)",
+        "description_short": "Python (Jupyter), PostgreSQL, MS Access, Power BI, Advanced DAX, Power Pivot."
+      },
+      {
+        "category": "AI & Automation",
+        "category_short": "AI & Automation",
+        "description": "AI tools for data cleaning automation, predictive algorithms, technical documentation",
+        "description_short": "AI tools for data cleaning automation & predictive modeling."
+      },
+      {
+        "category": "Management & Reporting",
+        "category_short": "Standards & Reporting",
+        "description": "Exploration planning, cross-functional collaboration, KCMI/JORC standards, executive & operational dashboards",
+        "description_short": "KCMI & JORC reporting, operational dashboards."
+      }
+    ],
+    "languages": [
+      {
+        "name": "Indonesian",
+        "level": "Native Speaker",
+        "level_short": "Native Speaker"
+      },
+      {
+        "name": "English",
+        "level": "Reading & Writing: Professional Working; Speaking: Conversational",
+        "level_short": "Professional (Read/Write) • Conversational (Speaking)"
+      }
+    ]
+  },
+  "id": {
+    "lang": "id",
+    "updated": "Desember 2026",
+    "updated_full": "19 Desember 2026",
+    "date": "2026-12-19",
+    "labels": {
+      "title_tag": "Geologist • Data Analyst • Eksplorasi Mineral",
+      "title_tag_bar": "Geologist | Data Analyst | Eksplorasi Mineral",
+      "phone_label": "Telp",
+      "email_label": "Email",
+      "linkedin_label": "LinkedIn",
+      "github_label": "GitHub",
+      "location_label": "Lokasi",
+      "domicile_label": "Domisili",
+      "contact_section": "Kontak Pribadi",
+      "summary_title": "Ringkasan Profesional",
+      "summary_tech_title": "Ringkasan Profesional & Stack Teknologi",
+      "stack_label": "CORE TECH STACK",
+      "metrics_title": "Key Exploration & Data Metrics",
+      "experience_title": "Pengalaman Kerja",
+      "experience_continued": "Pengalaman Kerja (Lanjutan)",
+      "education_title": "Pendidikan",
+      "training_title": "Pelatihan & Sertifikasi",
+      "training_tech_title": "Pelatihan & Sertifikasi Profesional",
+      "skills_title": "Keahlian Utama",
+      "skills_core_title": "Keahlian Inti",
+      "skills_tech_title": "Keahlian Teknis",
+      "languages_title": "Bahasa",
+      "languages_section": "Bahasa & Referensi",
+      "languages_core_title": "Kemahiran Bahasa",
+      "references_title": "Referensi",
+      "references_note": "Tersedia atas permintaan (Available upon request)",
+      "references_short": "Referensi tersedia atas permintaan",
+      "references_pro": "Referensi profesional tersedia atas permintaan.",
+      "page_prefix": "Halaman",
+      "page_of": "dari",
+      "page_separator": "/",
+      "cv_footer": "Curriculum Vitae • Alan Afandi, S.T. • Diperbarui Desember 2026",
+      "gpa_label": "IPK",
+      "thesis_label": "Skripsi",
+      "training_col_name": "Pelatihan / Sertifikasi",
+      "training_col_provider": "Penyelenggara",
+      "training_col_year": "Tahun"
+    },
+    "personal": {
+      "name": "Alan Afandi, S.T.",
+      "photo": "3.jpg",
+      "phone": "[REDACTED_PHONE]",
+      "email": "alanafandi94@gmail.com",
+      "linkedin": "linkedin.com/in/alan-afandi-164b68129",
+      "linkedin_url": "https://www.linkedin.com/in/alan-afandi-164b68129/",
+      "github": "github.com/bhumi0624",
+      "github_url": "https://github.com/bhumi0624",
+      "location": "Konawe Selatan, Sulawesi Tenggara",
+      "location_short": "Konawe Selatan, Sultra"
+    },
+    "summary": "Geologist dengan pengalaman >6 tahun di eksplorasi mineral (nikel laterit, mangan) dan analisis sumber daya. Terbukti dalam progresi karir dari Geologist → Wellsite Geologist → Section Head Resource Development di perusahaan tambang berskala nasional. Menggabungkan keahlian geologi klasik (pemetaan, core logging, estimasi sumber daya) dengan kompetensi data science modern (Python, PostgreSQL, Power BI, Advanced DAX, R) untuk menciptakan solusi eksplorasi yang efisien dan berbasis data. Berpengalaman dalam pengelolaan database eksplorasi, pemodelan geologi 3D, dan pengembangan dashboard strategis untuk monitoring reklamasi dan operasional tambang.",
+    "summary_modern": "Geologist berpengalaman >6 tahun di eksplorasi mineral (nikel laterit, mangan) dan analisis sumber daya. Progresi karir terbukti dari Geologist → Wellsite Geologist → Section Head Resource Development. Menggabungkan geologi lapangan dengan kapabilitas data science modern (Python, PostgreSQL, Power BI, Advanced DAX, R) untuk solusi eksplorasi berbasis data.",
+    "summary_minimalis": "Geologist dengan pengalaman >6 tahun di bidang eksplorasi mineral (nikel laterit, mangan) dan analisis sumber daya mineral. Berpengalaman dari jenjang Geologist, Wellsite Geologist, hingga Section Head Resource Development. Menggabungkan kompetensi geologi lapangan klasik (pemetaan, logging inti bor, estimasi sumber daya polygonal) dengan keterampilan data science modern (Python, PostgreSQL, Power BI, Advanced DAX, R) untuk menyajikan solusi eksplorasi yang efisien dan berbasis data analitik.",
+    "summary_teknis": "Geologist dengan rekam jejak >6 tahun yang memadukan eksplorasi nikel laterit dan mangan dengan keahlian komputasi data tambang modern. Progresi karir dari Geologist lapangan hingga Section Head Resource Development. Mengkhususkan diri pada otomatisasi alur kerja eksplorasi, basis data relasional (PostgreSQL/Access), pemodelan 3D Leapfrog/Surpac, dan pengembangan dashboard analitik eksekutif berbasis Power BI dan Advanced DAX.",
+    "key_metrics": [
+      {
+        "value": "26.082+ m",
+        "label": "Total Pemboran"
+      },
+      {
+        "value": "995 Titik",
+        "label": "Titik Bor Selesai"
+      },
+      {
+        "value": "98,5% – 100%",
+        "label": "Core Recovery"
+      },
+      {
+        "value": "28.240+",
+        "label": "Database Sampel"
+      },
+      {
+        "value": "1.789 Ha",
+        "label": "Monitoring Reklamasi"
+      }
+    ],
+    "tech_badges": [
+      "Python (Pandas, Jupyter)",
+      "PostgreSQL & SQL",
+      "Power BI & DAX",
+      "Power Pivot (Excel)",
+      "Leapfrog Geo 3D",
+      "ArcGIS & QGIS",
+      "Surpac",
+      "R Spatial",
+      "AI Automated Workflows",
+      "KCMI & JORC Reporting"
+    ],
+    "experiences": [
+      {
+        "id": "exp1",
+        "title": "Freelance Geologist — Pemetaan Potensi Laterit Nikel",
+        "title_short": "Freelance Geologist — Pemetaan Laterit",
+        "company": "Kafesy Consulting",
+        "location": "Halmahera Timur (Subaim – Buli)",
+        "location_short": "Halmahera Timur",
+        "date": "Juli – Agustus 2026",
+        "date_short": "Jul – Agt 2026",
+        "type": "normal",
+        "bullets": [
+          "Melakukan pemetaan geologi permukaan dan survei prospeksi laterit nikel di koridor Subaim – Buli, Halmahera Timur.",
+          "Mengidentifikasi dan mengkarakterisasi profil laterit (limonit, saprolit, bedrock ultrabasa) serta kontrol geomorfologi pengayaan nikel.",
+          "Mengumpulkan dan mengelola data lapangan secara sistematis (koordinat GPS, deskripsi singkapan, pengujian hand auger, dan pengambilan sampel).",
+          "Menyusun laporan hasil pemetaan potensi laterit nikel disertai peta sebaran geologi, rekomendasi target eksplorasi lanjutan, dan prioritas pemboran."
+        ],
+        "bullets_short": [
+          "Pemetaan geologi permukaan & survei prospeksi laterit nikel di Subaim – Buli.",
+          "Identifikasi profil laterit (limonit, saprolit, bedrock) & geomorfologi pengayaan.",
+          "Koleksi data lapangan sistematis (GPS, singkapan, hand auger, sampling).",
+          "Penyusunan laporan potensi nikel laterit dan target prioritas pemboran."
+        ],
+        "bullets_teknis": [
+          "Pemetaan & Prospeksi Laterit: Melakukan survei prospeksi dan pemetaan geologi permukaan koridor Subaim – Buli untuk delineasi target laterit nikel.",
+          "Zonasi Profil & Morfostruktur: Mengkarakterisasi diferensiasi horizon saprolit-limonit dan kontrol geomorfologi terhadap pengayaan supergen nikel.",
+          "Digitalisasi Basis Data Lapangan: Mengintegrasikan titik koordinat GPS, uji hand auger, deskripsi singkapan, dan sampling batuan/tanah ke dalam basis data spasial.",
+          "Target Delineation & Rekomendasi: Menyusun laporan teknis potensi mineral dilengkapi peta sebaran geologi dan matriks prioritas titik pemboran inti."
+        ]
+      },
+      {
+        "id": "exp2",
+        "title": "Freelance Data Analyst — Integrated Reclamation Strategic Dashboard",
+        "title_short": "Freelance Data Analyst — Reclamation Dashboard",
+        "company": "Multi-Client: PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B (Perusahaan B)",
+        "company_short": "PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B",
+        "location": "",
+        "location_short": "",
+        "date": "Mei – Juni 2026",
+        "date_short": "Mei – Jun 2026",
+        "type": "normal",
+        "bullets": [
+          "Mengembangkan Integrated Reclamation Strategic Dashboard (Perusahaan A & Perusahaan B) — platform manajemen operasional otomatis untuk memantau progres fisik dan finansial reklamasi lahan seluas 1.789,70 hektare secara real-time.",
+          "Merancang dashboard Executive & Operational Strategic menggunakan Power Pivot (Excel) dan Advanced DAX, dengan integrasi AI Tools untuk pembersihan data, formulasi algoritma prediktif, dan dokumentasi teknis.",
+          "Menghasilkan visibilitas KPI bagi manajemen — monitoring kepatuhan target lingkungan (Jamrek) dan progres gabungan (Target: 37,45%) secara instan.",
+          "Menyediakan deteksi dini Trend Gap (hutang luasan) dan forecasting sisa biaya (Forecast COGS) dengan integrasi harga pasar, variabel inflasi, dan logika stok FIFO.",
+          "Menyinkronkan kapasitas tim dengan target waktu melalui algoritma dinamis untuk memastikan pencapaian target reklamasi tahunan (31 Desember 2026)."
+        ],
+        "bullets_short": [
+          "Mengembangkan platform pemantau reklamasi seluas 1.789,70 hektare real-time.",
+          "Merancang dashboard eksekutif berbasis Power Pivot & Advanced DAX.",
+          "Visibilitas KPI instan untuk kepatuhan Jamrek dan progres reklamasi.",
+          "Deteksi dini trend deficit area & forecasting biaya (COGS) stok FIFO."
+        ],
+        "bullets_teknis": [
+          "Arsitektur Dashboard: Mengembangkan platform manajemen otomatis pemantauan progres reklamasi seluas 1.789,70 hektare secara real-time.",
+          "Model Komputasi: Merancang formulasi Advanced DAX pada Power Pivot (Excel) dengan optimasi alur kerja AI untuk data cleaning dan prediktif.",
+          "Analisis Keuangan & Stok: Menghitung trend hutang luasan dan forecasting sisa biaya (COGS) dengan variabel inflasi dan pergerakan stok FIFO.",
+          "Sinkronisasi Operasional: Membangun algoritma penyeimbang kapasitas tim vs target tenggat 31 Desember 2026."
+        ]
+      },
+      {
+        "id": "cb",
+        "title": "Career Break — Perawatan Keluarga & Pengembangan Diri",
+        "title_short": "Career Break",
+        "company": "",
+        "location": "",
+        "date": "Desember 2024 – Mei 2026",
+        "date_short": "Des 2024 – Mei 2026",
+        "type": "career_break",
+        "bullets": [
+          "Fokus Keluarga: Mendampingi dan merawat orang tua yang sakit.",
+          "Pengembangan Diri: Memperdalam kapabilitas data analytics, spatial programming (Python, R, PostgreSQL), metodologi implicit modeling & geostatistics, dan alur kerja AI modern untuk eksplorasi geologi.",
+          "Pencarian Peluang: Aktif membangun jejaring profesional dan mengevaluasi proyek strategis di industri pertambangan."
+        ],
+        "short_description": "Perawatan orang tua sakit, upskilling komputasi geologi (Python, R, implicit modeling), dan evaluasi peluang karir baru.",
+        "short_description_teknis": "Fokus merawat keluarga sakit, upskilling intensif data science tambang (Python, PostgreSQL, implicit modeling), dan aktif menjajaki peluang strategis baru.",
+        "short_description_minimalis": "Mendampingi perawatan orang tua yang sakit, memperdalam kompetensi data analytics & implicit modeling geologi, dan penjajakan peluang profesional baru."
+      },
+      {
+        "id": "exp3",
+        "title": "Section Head Resource Development",
+        "title_short": "Section Head Resource Development",
+        "company": "PT. Perusahaan A & PT. Perusahaan B",
+        "company_short": "PT. Perusahaan A",
+        "location": "Multi-Site (Wulu, Buton Tengah & Dongkala, Bombana)",
+        "location_short": "Buton Tengah",
+        "date": "Januari 2022 – Desember 2024",
+        "date_short": "Jan 2022 – Des 2024",
+        "type": "normal",
+        "bullets": [
+          "Mengelola program eksplorasi simultan untuk 2 perusahaan (Perusahaan A & Perusahaan B) di 2 site, mencakup 995 titik bor, 28.240 sampel, dan 26.082,45 meter pemboran dengan rata-rata core recovery 98,5%.",
+          "Memimpin tim eksplorasi lintas site yang terdiri dari 6 Geologist dan 6 rig pemboran (total >48 personel), serta berkoordinasi dengan supervisor survei dan surveyor.",
+          "Melakukan pengolahan dan visualisasi data eksplorasi menggunakan ArcGIS dan Leapfrog, menghasilkan model geologi yang meningkatkan keyakinan sumber daya.",
+          "Menentukan area potensial untuk pengembangan sumber daya mineral, berkontribusi pada penambahan target eksplorasi baru.",
+          "Menyusun rencana pengeboran dan menyajikan laporan berkala (mingguan, bulanan, triwulanan, tahunan) untuk mendukung keputusan strategis.",
+          "Mengelola database eksplorasi terintegrasi dari 2 entitas perusahaan menggunakan PostgreSQL dan Microsoft Access, meningkatkan efisiensi akses dan akurasi data.",
+          "Berkontribusi dalam riset dan pengembangan (R&D) sistematika pengelolaan data eksplorasi."
+        ],
+        "bullets_short": [
+          "Memimpin kampanye pemboran multi-site (995 titik bor, 26.000+ m) dan tim >48 personel.",
+          "Pemodelan dan visualisasi geologi dengan ArcGIS dan Leapfrog.",
+          "Perencanaan pengeboran dan pelaporan rutin pengambilan keputusan.",
+          "Manajemen database eksplorasi menggunakan PostgreSQL & MS Access."
+        ],
+        "bullets_teknis": [
+          "Supervisi Kampanye Pemboran Masif: Mengarahkan program eksplorasi simultan 2 IUP (Perusahaan A & Perusahaan B) mencakup 995 titik bor, 26.082,45 m, dan 28.240 sampel dengan rata-rata core recovery 98,5%.",
+          "Pemodelan Geologi 3D & Sumber Daya: Membangun model geologi 3D implisit dan interpretasi zonasi laterit dengan Leapfrog Geo dan ArcGIS, meningkatkan confidence level estimasi sumber daya.",
+          "Arsitektur Basis Data Relasional: Merancang dan memelihara database eksplorasi multi-site menggunakan PostgreSQL dan MS Access, menjamin integritas data assay, collar, survey, dan litologi.",
+          "Kepemimpinan Tim & Pelaporan Statutori: Memimpin >48 personel (6 Geologist lintas-site, surveyor, 6 rig pemboran), menyusun rencana pemboran teknis, serta pelaporan RKAB dan manajemen."
+        ]
+      },
+      {
+        "id": "exp4",
+        "title": "Wellsite Geologist",
+        "title_short": "Wellsite Geologist",
+        "company": "PT. Perusahaan A",
+        "company_short": "PT. Perusahaan A",
+        "location": "Site Wulu, Buton Tengah",
+        "location_short": "Buton Tengah",
+        "date": "Januari 2021 – Januari 2022",
+        "date_short": "Jan 2021 – Jan 2022",
+        "type": "normal",
+        "bullets": [
+          "Mengawasi kegiatan pemboran eksplorasi, mengelola 218 titik bor dengan total 3.896,9 meter pemboran dan 4.374 sampel, mencapai rata-rata core recovery 99,56% – 100%.",
+          "Melakukan pemetaan pre-drilling untuk mendukung kegiatan eksplorasi dan pemboran, memastikan ketepatan target bor.",
+          "Melakukan core logging sistematis untuk pengumpulan data geologi dari hasil pemboran.",
+          "Menyusun laporan harian operasi pemboran secara detail dan akurat sebagai dasar pengambilan keputusan."
+        ],
+        "bullets_short": [
+          "Pemetaan pre-drilling dan supervisi operasional pemboran eksplorasi.",
+          "Core logging sistematis dan penyusunan laporan harian operasional bor."
+        ],
+        "bullets_teknis": [
+          "Supervisi Pemboran Rig & K3L: Mengawasi pemboran eksplorasi 218 titik bor (total 3.896,9 m) dan 4.374 sampel, mempertahankan rekor core recovery 99,56% – 100% dengan zero-accident record.",
+          "Core Logging Presisi & QA/QC: Melakukan deskripsi litologi laterit beresolusi tinggi, verifikasi survey collar, sampling berkala, dan penyusunan log harian rig pemboran."
+        ]
+      },
+      {
+        "id": "exp5",
+        "title": "Geologist",
+        "title_short": "Geologist",
+        "company": "PT. Map Surveillances",
+        "company_short": "PT. Map Surveillances",
+        "location": "Hybrid, Sulawesi Tenggara",
+        "location_short": "Sultra",
+        "date": "Februari 2020 – Oktober 2020",
+        "date_short": "Feb 2020 – Okt 2020",
+        "type": "normal",
+        "bullets": [
+          "Melakukan desk assessment area IUP untuk menilai potensi mineral berdasarkan citra satelit, peta regional, dan laporan terdahulu.",
+          "Melakukan interpretasi geologi awal, pemetaan geologi lapangan, dan evaluasi potensi nikel laterit.",
+          "Menyusun laporan eksplorasi sesuai standar pelaporan geologi serta memberikan rekomendasi tindak lanjut."
+        ],
+        "bullets_short": [
+          "Desk assessment IUP, interpretasi citra, dan pemetaan nikel laterit."
+        ],
+        "bullets_teknis": [
+          "Desk Assessment & Evaluasi IUP: Menganalisis potensi laterit nikel berbasis interpretasi citra satelit, analisis morfometri, dan kompilasi data eksplorasi regional.",
+          "Pemetaan Geologi Lapangan: Melakukan verifikasi lapangan singkapan batuan serta menyusun laporan evaluasi potensi sumber daya mineral terstandarisasi."
+        ]
+      },
+      {
+        "id": "exp6",
+        "title": "Geologist",
+        "title_short": "Geologist",
+        "company": "PT. Map Surveillances",
+        "company_short": "PT. Map Surveillances",
+        "location": "Site Kanawa, Buton",
+        "location_short": "Buton",
+        "date": "Oktober 2019 – Februari 2020",
+        "date_short": "Okt 2019 – Feb 2020",
+        "type": "normal",
+        "bullets": [
+          "Melakukan desk assessment, interpretasi awal, dan pemetaan lapangan untuk evaluasi potensi mineral mangan.",
+          "Menyusun laporan eksplorasi standar geologi dan melakukan pengawasan kegiatan operasi produksi serta laporan harian."
+        ],
+        "bullets_short": [
+          "Evaluasi potensi mangan dan pengawasan kegiatan operasi produksi."
+        ],
+        "bullets_teknis": [
+          "Eksplorasi & Delineasi Mangan: Melakukan evaluasi potensi bijih mangan melalui studi literatur, pemetaan singkapan lapangan, dan pengujian sampel.",
+          "Pengawasan Operasi & Rekonsiliasi: Melakukan monitoring harian kegiatan penambangan bijih mangan dan pelaporan geologi produksi pit."
+        ]
+      }
+    ],
+    "education": {
+      "degree": "Sarjana Teknik Geologi (S.T.)",
+      "university": "Universitas Halu Oleo",
+      "year": "2012 – 2018",
+      "gpa": "3.50 / 4.00",
+      "thesis": "Interpretasi Struktur Geologi dan Pola Suhu Permukaan serta Korelasinya terhadap Manifestasi Panas Bumi di Daerah Buranga, Buton Utara berbasis Citra Satelit Landsat 8",
+      "thesis_short": "Korelasi Struktur & Suhu Permukaan terhadap Geothermal Buranga via Landsat 8.",
+      "thesis_teknis": "Analisis Struktur & Suhu Permukaan Geothermal Buranga Berbasis Pengolahan Citra Landsat 8."
+    },
+    "trainings": [
+      {
+        "name": "Implicit Modelling, Geostatistics & Resources Estimation — Case Study: Nickel Laterite",
+        "name_short": "Implicit Modelling & Geostatistics",
+        "provider": "BAPETA",
+        "year": 2024
+      },
+      {
+        "name": "Strategic Exploration: Budgeting and Decision-Making Essentials",
+        "name_short": "Strategic Exploration: Budgeting",
+        "provider": "Pitindo Training",
+        "year": 2024
+      },
+      {
+        "name": "Statistics Fundamental for Data Analysis",
+        "name_short": "Statistics for Data Analysis",
+        "provider": "Sadasa Academy",
+        "year": 2024
+      },
+      {
+        "name": "R dan Manipulasi Data Spasial",
+        "name_short": "R & Manipulasi Data Spasial",
+        "provider": "GeoSoftware Online Course",
+        "provider_short": "GeoSoftware Course",
+        "year": 2022
+      },
+      {
+        "name": "Workshop Technical Reporting — KCMI & JORC",
+        "name_short": "Technical Reporting KCMI/JORC",
+        "provider": "Eduwoo",
+        "year": 2022
+      }
+    ],
+    "skills": [
+      {
+        "category": "Geologi & Eksplorasi",
+        "category_short": "Geologi & Eksplorasi",
+        "description": "Pemetaan geologi, core logging, estimasi sumber daya (polygonal, pemodelan implisit 3D & dasar geostatistik), nikel laterit & mangan, evaluasi prospeksi",
+        "description_short": "Pemetaan geologi, core logging, estimasi polygonal & 3D implisit, laterit Ni & Mn."
+      },
+      {
+        "category": "GIS & Pemodelan 3D",
+        "category_short": "GIS & Pemodelan 3D",
+        "description": "ArcGIS, Leapfrog, Surpac, pengolahan & analisis data eksplorasi, manipulasi data spasial dengan R",
+        "description_short": "ArcGIS, Leapfrog, Surpac, manipulasi data spasial R."
+      },
+      {
+        "category": "Data & Database",
+        "category_short": "Data Analytics & SQL",
+        "description": "Python (Jupyter), PostgreSQL, Microsoft Access, Power BI, Advanced DAX, Power Pivot (Excel)",
+        "description_short": "Python (Jupyter), PostgreSQL, MS Access, Power BI, Advanced DAX, Power Pivot."
+      },
+      {
+        "category": "AI & Automasi",
+        "category_short": "AI & Automasi",
+        "description": "AI Tools untuk pembersihan data, formulasi algoritma prediktif, otomatisasi dokumentasi teknis",
+        "description_short": "AI tools otomasi data cleaning & formulasi algoritma."
+      },
+      {
+        "category": "Manajemen & Pelaporan",
+        "category_short": "Standar & Laporan",
+        "description": "Perencanaan eksplorasi, kolaborasi tim, Standar KCMI/JORC, dashboard eksekutif & operasional",
+        "description_short": "Pelaporan KCMI & JORC, dashboard operasional."
+      }
+    ],
+    "languages": [
+      {
+        "name": "Indonesia",
+        "level": "Penutur Asli",
+        "level_short": "Penutur Asli"
+      },
+      {
+        "name": "Inggris",
+        "level": "Membaca & Menulis: Tingkat Kerja Profesional; Berbicara: Tingkat Komunikatif (Conversational)",
+        "level_short": "Profesional (Teks) • Komunikatif (Bicara)"
+      }
+    ]
+  }
+}

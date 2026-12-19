@@ -1,0 +1,238 @@
+{
+  "grand_total": {
+    "holes": 1736,
+    "samples": 42746,
+    "meters": 39251.85,
+    "avg_recovery": 98.94
+  },
+  "by_year": [
+    {
+      "year": "2020",
+      "holes": 445,
+      "samples": 8723,
+      "meters": 7916.4,
+      "recovery": 100.04
+    },
+    {
+      "year": "2021",
+      "holes": 296,
+      "samples": 5877,
+      "meters": 5192.0,
+      "recovery": 99.6
+    },
+    {
+      "year": "2022",
+      "holes": 299,
+      "samples": 9104,
+      "meters": 8154.65,
+      "recovery": 98.13
+    },
+    {
+      "year": "2023",
+      "holes": 400,
+      "samples": 9967,
+      "meters": 9312.2,
+      "recovery": 98.54
+    },
+    {
+      "year": "2024",
+      "holes": 296,
+      "samples": 9075,
+      "meters": 8676.6,
+      "recovery": 98.71
+    }
+  ],
+  "by_spacing": [
+    {
+      "spacing": "100m",
+      "holes": 12,
+      "samples": 299,
+      "meters": 288.1
+    },
+    {
+      "spacing": "25m",
+      "holes": 537,
+      "samples": 13680,
+      "meters": 12809.1
+    },
+    {
+      "spacing": "50m",
+      "holes": 1187,
+      "samples": 28767,
+      "meters": 26154.65
+    }
+  ],
+  "rows": [
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2020,
+      "spacing": 100,
+      "holes": 5,
+      "samples": 133,
+      "meters": 126.1,
+      "recovery": 100.0
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2020,
+      "spacing": 25,
+      "holes": 57,
+      "samples": 916,
+      "meters": 858.3,
+      "recovery": 100.0
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2020,
+      "spacing": 50,
+      "holes": 383,
+      "samples": 7674,
+      "meters": 6932.0,
+      "recovery": 100.05
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2021,
+      "spacing": 25,
+      "holes": 103,
+      "samples": 1684,
+      "meters": 1534.8,
+      "recovery": 100.0
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2021,
+      "spacing": 50,
+      "holes": 115,
+      "samples": 2690,
+      "meters": 2362.1,
+      "recovery": 99.56
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2022,
+      "spacing": 25,
+      "holes": 12,
+      "samples": 316,
+      "meters": 259.0,
+      "recovery": 99.35
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2022,
+      "spacing": 50,
+      "holes": 224,
+      "samples": 6898,
+      "meters": 6249.65,
+      "recovery": 98.37
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2023,
+      "spacing": 25,
+      "holes": 115,
+      "samples": 2541,
+      "meters": 2338.4,
+      "recovery": 98.98
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2023,
+      "spacing": 50,
+      "holes": 131,
+      "samples": 4123,
+      "meters": 3841.3,
+      "recovery": 98.04
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2024,
+      "spacing": 100,
+      "holes": 3,
+      "samples": 64,
+      "meters": 62.0,
+      "recovery": 99.53
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2024,
+      "spacing": 25,
+      "holes": 209,
+      "samples": 6643,
+      "meters": 6321.6,
+      "recovery": 98.71
+    },
+    {
+      "client": "PT. Perusahaan A",
+      "year": 2024,
+      "spacing": 50,
+      "holes": 55,
+      "samples": 1558,
+      "meters": 1523.0,
+      "recovery": 98.68
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2021,
+      "spacing": 50,
+      "holes": 78,
+      "samples": 1503,
+      "meters": 1295.1,
+      "recovery": 99.2
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2022,
+      "spacing": 50,
+      "holes": 63,
+      "samples": 1890,
+      "meters": 1646.0,
+      "recovery": 97.03
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2023,
+      "spacing": 25,
+      "holes": 26,
+      "samples": 1065,
+      "meters": 1013.0,
+      "recovery": 98.37
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2023,
+      "spacing": 50,
+      "holes": 128,
+      "samples": 2238,
+      "meters": 2119.5,
+      "recovery": 99.03
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2024,
+      "spacing": 100,
+      "holes": 4,
+      "samples": 102,
+      "meters": 100.0,
+      "recovery": 98.24
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2024,
+      "spacing": 25,
+      "holes": 15,
+      "samples": 515,
+      "meters": 484.0,
+      "recovery": 99.13
+    },
+    {
+      "client": "PT. Perusahaan B",
+      "year": 2024,
+      "spacing": 50,
+      "holes": 10,
+      "samples": 193,
+      "meters": 186.0,
+      "recovery": 97.81
+    }
+  ]
+}

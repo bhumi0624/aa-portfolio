@@ -1,0 +1,95 @@
+{
+  "mode": "demo",
+  "synced_at": "2026-12-20 00:03",
+  "applications": [
+    {
+      "id": "demo-1",
+      "bucket": "active",
+      "company": "Nickel Mining Corp A (Sample)",
+      "role": "Database Senior Geologist",
+      "category": "Database & Resource",
+      "location": "Jakarta Head Office",
+      "channel": "Job Portal",
+      "status": "terkirim",
+      "applied_date": "2026-12-19",
+      "target_date": "",
+      "followup_date": "2026-12-29",
+      "tags": [
+        "sql",
+        "python",
+        "powerbi"
+      ]
+    },
+    {
+      "id": "demo-2",
+      "bucket": "active",
+      "company": "Mineral Operator B (Sample)",
+      "role": "Data Analyst",
+      "category": "Data & Reconciliation",
+      "location": "North Konawe, SE Sulawesi",
+      "channel": "Job Portal",
+      "status": "terkirim",
+      "applied_date": "2026-12-19",
+      "target_date": "",
+      "followup_date": "2026-12-29",
+      "tags": [
+        "excel",
+        "reconciliation",
+        "dax"
+      ]
+    },
+    {
+      "id": "demo-3",
+      "bucket": "active",
+      "company": "Bauxite Group C (Sample)",
+      "role": "Geology Database Supervisor",
+      "category": "Database & Resource",
+      "location": "Jakarta Head Office",
+      "channel": "Direct Email",
+      "status": "terjadwal",
+      "applied_date": "2026-12-19",
+      "target_date": "2026-12-21",
+      "followup_date": "2026-12-29",
+      "tags": [
+        "database",
+        "qaqc",
+        "supervisor"
+      ]
+    },
+    {
+      "id": "demo-4",
+      "bucket": "active",
+      "company": "Nickel Contractor D (Sample)",
+      "role": "Site Manager / PJO",
+      "category": "Eksplorasi & Operasi",
+      "location": "South Konawe, SE Sulawesi",
+      "channel": "Job Portal",
+      "status": "terkirim",
+      "applied_date": "2026-12-19",
+      "target_date": "",
+      "followup_date": "2026-12-29",
+      "tags": [
+        "pjo",
+        "operations",
+        "laterite"
+      ]
+    },
+    {
+      "id": "demo-5",
+      "bucket": "archived",
+      "company": "Gold & Copper Producer E (Sample)",
+      "role": "Resource Geologist",
+      "category": "Database & Resource",
+      "location": "Jakarta Head Office",
+      "channel": "Career Portal",
+      "status": "arsip",
+      "applied_date": "2026-10-27",
+      "target_date": "",
+      "followup_date": "2026-11-04",
+      "tags": [
+        "leapfrog",
+        "kcmi-jorc"
+      ]
+    }
+  ]
+}
