@@ -2,8 +2,111 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --c-bg: #f4f2e9;
+  --c-surface: #fffdf7;
+  --c-panel: #eae6d9;
+  --c-line: #dcd6c5;
+  --c-line-strong: #c2bba7;
+  --c-ink: #1c1b15;
+  --c-muted: #575242;
+  --c-accent: #3f6212;
+  --c-accent-soft: #e8eed8;
+  --c-accent-line: #bdd09b;
+  --c-clay-text: #8f4207;
+  --c-clay-soft: #f8eadb;
+  --c-clay-line: #e2c3a0;
+  --c-danger-text: #9e231a;
+  --c-danger-soft: #f8e4e0;
+  --c-danger-line: #e5b5ae;
+}
+
+.dark {
+  --c-bg: #12130e;
+  --c-surface: #1a1c15;
+  --c-panel: #23261c;
+  --c-line: #2f3225;
+  --c-line-strong: #464a36;
+  --c-ink: #efede2;
+  --c-muted: #ada994;
+  --c-accent: #a6c56e;
+  --c-accent-soft: #202a14;
+  --c-accent-line: #3a4c22;
+  --c-clay-text: #e4a56b;
+  --c-clay-soft: #2a1f12;
+  --c-clay-line: #523b20;
+  --c-danger-text: #f1968d;
+  --c-danger-soft: #2d1917;
+  --c-danger-line: #572c27;
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-panel: var(--c-panel);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-line: var(--c-accent-line);
+  --color-clay: var(--c-clay-text);
+  --color-clay-soft: var(--c-clay-soft);
+  --color-clay-line: var(--c-clay-line);
+  --color-danger: var(--c-danger-text);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-line: var(--c-danger-line);
+  --color-brand: #3f6212;
+  --color-brand-hover: #2f4a0d;
+  --color-clay-solid: #b45309;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--c-bg);
+    color: var(--c-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  [role='button'],
+  input[type='range'],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--c-accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

@@ -48,6 +48,24 @@ function obsidianTrackerBridge() {
           return
         }
 
+        if (req.url === '/api/tracker/data' && req.method === 'GET') {
+          try {
+            const result = await runBridge('read', '{}')
+            res.setHeader('Content-Type', 'application/json')
+            if (result.code !== 0) {
+              res.statusCode = 500
+              res.end(result.stdout || JSON.stringify({ ok: false, error: result.stderr || 'Tracker read failed' }))
+              return
+            }
+            res.end(result.stdout)
+          } catch (err) {
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ ok: false, error: err.message }))
+          }
+          return
+        }
+
         if ((req.url === '/api/tracker/add' || req.url === '/api/tracker/update') && req.method === 'POST') {
           const action = req.url.endsWith('/add') ? 'add' : 'update'
           try {

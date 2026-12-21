@@ -3,5 +3,6 @@ dist/
 .DS_Store
 *.local
 
-# Private job application data synced from Obsidian vault (NEVER commit to public GitHub)
+# Private job application data synced from Obsidian vault (NEVER commit or serve publicly)
+.local-data/
 public/data/tracker_private.json

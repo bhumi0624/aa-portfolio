@@ -8,7 +8,7 @@ Privacy design:
 - `public/data/profile.json`       -> Public (CV & profile)
 - `public/data/drilling_stats.json`-> Public (Aggregated drilling metrics)
 - `public/data/tracker_demo.json`  -> Public (Anonymized demo pipeline for GitHub Pages)
-- `public/data/tracker_private.json` -> PRIVATE (Gitignored; used locally on localhost)
+- `.local-data/tracker_private.json` -> PRIVATE (gitignored; served only through localhost bridge)
 """
 
 import csv
@@ -24,6 +24,8 @@ import yaml
 VAULT_PORTFOLIO = Path("/home/alan/Obsidian-Notes/01 - Umum/CV & Portofolio")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DATA = PROJECT_ROOT / "public" / "data"
+PRIVATE_DATA = PROJECT_ROOT / ".local-data"
+PRIVATE_TRACKER = PRIVATE_DATA / "tracker_private.json"
 PUBLIC_CV = PROJECT_ROOT / "public" / "cv"
 
 
@@ -172,7 +174,8 @@ def sync_tracker():
                     "file_rel": str(md_file.relative_to(VAULT_PORTFOLIO / "Lamaran Kerja")),
                     "company": fm.get("company", ""),
                     "role": fm.get("role", ""),
-                    "category": fm.get("category", "Lainnya"),
+                    "role_family": fm.get("role_family", "Other"),
+                    "level": fm.get("level", "Unknown"),
                     "location": fm.get("location", ""),
                     "channel": fm.get("channel", ""),
                     "status": fm.get("status", "draft"),
@@ -188,7 +191,8 @@ def sync_tracker():
         "synced_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "applications": apps,
     }
-    with open(PUBLIC_DATA / "tracker_private.json", "w", encoding="utf-8") as f:
+    PRIVATE_DATA.mkdir(parents=True, exist_ok=True)
+    with open(PRIVATE_TRACKER, "w", encoding="utf-8") as f:
         json.dump(private_payload, f, ensure_ascii=False, indent=2)
 
     demo_apps = [
@@ -271,7 +275,7 @@ def sync_tracker():
     with open(PUBLIC_DATA / "tracker_demo.json", "w", encoding="utf-8") as f:
         json.dump(demo_payload, f, ensure_ascii=False, indent=2)
 
-    print(f"✓ Synced tracker_private.json ({len(apps)} real apps) & tracker_demo.json ({len(demo_apps)} demo apps)")
+    print(f"✓ Synced private tracker ({len(apps)} real apps) outside public/ & tracker_demo.json ({len(demo_apps)} demo apps)")
 
 
 def sync_assets():

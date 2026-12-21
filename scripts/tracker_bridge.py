@@ -4,7 +4,7 @@ Two-way Obsidian Vault Bridge for Alan Career Dashboard (localhost dev only).
 Supports `add` and `update` actions from stdin JSON:
 - Creates/updates Markdown application notes in `/home/alan/Obsidian-Notes/01 - Umum/CV & Portofolio/Lamaran Kerja/`
 - Keeps `Index - Daftar Lamaran Kerja.md` synchronized
-- Regenerates `public/data/tracker_private.json` via `sync_from_vault.sync_tracker()`
+- Regenerates `.local-data/tracker_private.json` via `sync_from_vault.sync_tracker()`
 """
 
 import datetime
@@ -24,6 +24,7 @@ VAULT_PORTFOLIO = sync_from_vault.VAULT_PORTFOLIO
 LAMARAN_DIR = VAULT_PORTFOLIO / "Lamaran Kerja"
 INDEX_PATH = LAMARAN_DIR / "Index - Daftar Lamaran Kerja.md"
 PUBLIC_DATA = sync_from_vault.PUBLIC_DATA
+PRIVATE_TRACKER = sync_from_vault.PRIVATE_TRACKER
 
 STATUS_DISPLAY = {
     "siap-kirim": "🟡 Siap Kirim",
@@ -79,7 +80,7 @@ def parse_note(md_path: Path):
 def dump_note(fm: dict, body: str) -> str:
     fm_clean = sync_from_vault.serialize_dates(fm)
     preferred = [
-        "title", "date", "target_date", "company", "role", "category",
+        "title", "date", "target_date", "company", "role", "role_family", "level",
         "location", "channel", "applied_date", "followup_date", "tags", "status", "type", "updated"
     ]
     ordered = {}
@@ -113,7 +114,8 @@ def update_index_md(stem: str, fm: dict, is_archived: bool):
 
     company = fm.get("company", "")
     role = fm.get("role", "")
-    category = fm.get("category", "Database & Resource")
+    role_family = fm.get("role_family", "Other")
+    level = fm.get("level", "Unknown")
     location = fm.get("location", "-")
     status = fm.get("status", "siap-kirim")
     applied_date = str(fm.get("applied_date") or fm.get("date") or "")
@@ -122,8 +124,8 @@ def update_index_md(stem: str, fm: dict, is_archived: bool):
     wiki = f"[[{stem}]]"
 
     status_cell = format_index_status(status, applied_date, target_date)
-    active_row = f"| **{company}** | {role} | {category} | {location} | {status_cell} | {followup_date or '-'} | {wiki} |"
-    archive_row = f"| **{company}** | {role} | {category} | {location} | {applied_date or '-'} | {wiki} |"
+    active_row = f"| **{company}** | {role} | {role_family} | {level} | {location} | {status_cell} | {followup_date or '-'} | {wiki} |"
+    archive_row = f"| **{company}** | {role} | {role_family} | {level} | {location} | {applied_date or '-'} | {wiki} |"
 
     new_lines = []
     for line in lines:
@@ -170,11 +172,7 @@ def update_index_md(stem: str, fm: dict, is_archived: bool):
                 continue
         i += 1
 
-    cat_lower = category.lower()
-    if "eksplorasi" in cat_lower or "operasi" in cat_lower or "field" in cat_lower:
-        heading_prefix = "### B."
-    else:
-        heading_prefix = "### A."
+    heading_prefix = "### B." if role_family in {"Exploration", "Operations"} else "### A."
 
     tag_label = "Arsip" if is_archived else f"Aktif — {status_cell}"
     bullet_line = f"- {wiki} *({tag_label})*"
@@ -197,7 +195,8 @@ def add_application(payload: dict):
         raise ValueError("Company dan Role wajib diisi.")
 
     today = datetime.date.today().isoformat()
-    category = (payload.get("category") or "Database & Resource").strip()
+    role_family = (payload.get("role_family") or "Other").strip()
+    level = (payload.get("level") or "Unknown").strip()
     location = (payload.get("location") or "-").strip()
     channel = (payload.get("channel") or "Jobstreet").strip()
     status = (payload.get("status") or "siap-kirim").strip()
@@ -244,7 +243,8 @@ def add_application(payload: dict):
         "date": today,
         "company": company,
         "role": role,
-        "category": category,
+        "role_family": role_family,
+        "level": level,
         "location": location,
         "channel": channel,
         "tags": tags,
@@ -290,7 +290,7 @@ def add_application(payload: dict):
     update_index_md(stem, fm, is_archived=is_archived)
     sync_from_vault.sync_tracker()
 
-    priv = json.loads((PUBLIC_DATA / "tracker_private.json").read_text(encoding="utf-8"))
+    priv = json.loads(PRIVATE_TRACKER.read_text(encoding="utf-8"))
     return {"ok": True, "created": stem, "tracker": priv}
 
 
@@ -321,7 +321,7 @@ def update_application(payload: dict):
     fm["status"] = new_status
     fm["updated"] = today
 
-    for key in ("applied_date", "target_date", "followup_date", "channel", "location", "category"):
+    for key in ("applied_date", "target_date", "followup_date", "channel", "location", "role_family", "level"):
         if key in payload:
             val = (payload.get(key) or "").strip()
             if val:
@@ -370,13 +370,13 @@ def update_application(payload: dict):
     update_index_md(md_path.stem, fm, is_archived=is_archived)
     sync_from_vault.sync_tracker()
 
-    priv = json.loads((PUBLIC_DATA / "tracker_private.json").read_text(encoding="utf-8"))
+    priv = json.loads(PRIVATE_TRACKER.read_text(encoding="utf-8"))
     return {"ok": True, "updated": md_path.stem, "tracker": priv}
 
 
 def main():
     if len(sys.argv) < 2:
-        print(json.dumps({"ok": False, "error": "Missing action (add|update)"}))
+        print(json.dumps({"ok": False, "error": "Missing action (add|update|read)"}))
         sys.exit(1)
 
     action = sys.argv[1]
@@ -388,6 +388,10 @@ def main():
             res = add_application(payload)
         elif action == "update":
             res = update_application(payload)
+        elif action == "read":
+            if not PRIVATE_TRACKER.exists():
+                sync_from_vault.sync_tracker()
+            res = json.loads(PRIVATE_TRACKER.read_text(encoding="utf-8"))
         else:
             raise ValueError(f"Unknown action: {action}")
         print(json.dumps(res, ensure_ascii=False))

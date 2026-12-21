@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, BriefcaseBusiness, Github, Globe, Moon, Sun, UserCheck } from 'lucide-react'
+import { Github, Globe, Moon, Sun } from 'lucide-react'
 import ProfileOverview from './components/ProfileOverview'
 import PortfolioProjects from './components/PortfolioProjects'
 import JobTracker from './components/JobTracker'
@@ -10,15 +10,16 @@ export default function App() {
   const [lang, setLang] = useState('en')
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('dashboard_theme') || 'dark'
+      return localStorage.getItem('dashboard_theme') || 'light'
     }
-    return 'dark'
+    return 'light'
   })
   const [profiles, setProfiles] = useState(null)
   const [drilling, setDrilling] = useState(null)
   const [trackerData, setTrackerData] = useState(null)
   const [bridgeAvailable, setBridgeAvailable] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   const t = UI_TEXT[lang] || UI_TEXT.en
 
@@ -29,147 +30,190 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    async function loadAll() {
+    document.documentElement.lang = lang
+    document.title = (UI_TEXT[lang] || UI_TEXT.en).pageTitle
+  }, [lang])
+
+  const loadAll = async () => {
+    setLoading(true)
+    setLoadError(false)
+    try {
+      const [profRes, drillRes] = await Promise.all([
+        fetch('./data/profile.json'),
+        fetch('./data/drilling_stats.json'),
+      ])
+      if (!profRes.ok || !drillRes.ok) throw new Error('Dashboard data failed to load')
+      const [profileJson, drillingJson] = await Promise.all([profRes.json(), drillRes.json()])
+      setProfiles(profileJson)
+      setDrilling(drillingJson)
+
+      // Check local two-way Obsidian bridge (available only on localhost `npm run dev`)
+      let localBridgeAvailable = false
       try {
-        const [profRes, drillRes] = await Promise.all([
-          fetch('./data/profile.json'),
-          fetch('./data/drilling_stats.json'),
-        ])
-        if (profRes.ok) setProfiles(await profRes.json())
-        if (drillRes.ok) setDrilling(await drillRes.json())
-
-        // Check local two-way Obsidian bridge (available only on localhost `npm run dev`)
-        try {
-          const healthRes = await fetch('/api/tracker/health')
-          if (healthRes.ok) {
-            const healthJson = await healthRes.json()
-            if (healthJson?.ok) setBridgeAvailable(true)
-          }
-        } catch {
-          setBridgeAvailable(false)
+        const healthRes = await fetch('/api/tracker/health')
+        if (healthRes.ok) {
+          const healthJson = await healthRes.json()
+          localBridgeAvailable = Boolean(healthJson?.ok)
         }
+      } catch {
+        localBridgeAvailable = false
+      }
+      setBridgeAvailable(localBridgeAvailable)
 
-        let trackerLoaded = false
+      let trackerLoaded = false
+      if (localBridgeAvailable) {
         try {
-          const privRes = await fetch(`./data/tracker_private.json?t=${Date.now()}`)
-          if (privRes.ok) {
-            const privJson = await privRes.json()
-            if (privJson?.applications) {
-              setTrackerData(privJson)
+          const privateRes = await fetch('/api/tracker/data')
+          if (privateRes.ok) {
+            const privateJson = await privateRes.json()
+            if (privateJson?.applications) {
+              setTrackerData(privateJson)
               trackerLoaded = true
             }
           }
         } catch {
-          // Ignore and fallback to demo
+          // Fall back to the public anonymized sample if the local bridge cannot provide data.
         }
-
-        if (!trackerLoaded) {
-          const demoRes = await fetch('./data/tracker_demo.json')
-          if (demoRes.ok) setTrackerData(await demoRes.json())
-        }
-      } finally {
-        setLoading(false)
       }
+
+      if (!trackerLoaded) {
+        const demoRes = await fetch('./data/tracker_demo.json')
+        if (!demoRes.ok) throw new Error('Tracker data failed to load')
+        setTrackerData(await demoRes.json())
+      }
+    } catch {
+      setLoadError(true)
+    } finally {
+      setLoading(false)
     }
+  }
+
+  useEffect(() => {
     loadAll()
   }, [])
 
   const currentProfile = profiles?.[lang] || profiles?.en || null
+  const tabs = [
+    { id: 'profile', label: t.tabs.profile },
+    { id: 'portfolio', label: t.tabs.portfolio },
+    { id: 'tracker', label: t.tabs.tracker },
+  ]
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/90">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-bg text-ink">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-accent-line focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-ink"
+      >
+        {t.skipToContent}
+      </a>
+
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 font-bold text-white shadow">
-              AA
-            </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900 dark:text-white">Alan Afandi, S.T.</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                {t.navSubtitle}
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md"
+            >
+              <img
+                src="./icons/geonode-mark.png"
+                alt=""
+                className="h-full w-full object-contain"
+                width="32"
+                height="32"
+              />
+            </span>
+            <div className="leading-tight">
+              <div className="font-display text-base font-semibold tracking-tight text-ink">
+                Alan Afandi, S.T.
               </div>
+              <div className="text-[11px] text-muted">{t.navSubtitle}</div>
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <nav className="flex flex-wrap items-center gap-1.5">
-            {[
-              { id: 'profile', label: t.tabs.profile, icon: UserCheck },
-              { id: 'portfolio', label: t.tabs.portfolio, icon: BarChart3 },
-              { id: 'tracker', label: t.tabs.tracker, icon: BriefcaseBusiness },
-            ].map((tab) => {
-              const Icon = tab.icon
-              const active = activeTab === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
-                    active
-                      ? 'bg-blue-600 text-white shadow'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  {tab.label}
-                </button>
-              )
-            })}
+          <nav aria-label={t.navLabel} className="order-3 w-full sm:order-none sm:w-auto">
+            <div className="-mb-px flex flex-wrap items-center gap-x-4 gap-y-1">
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`border-b-2 px-1 pb-2 pt-1 text-sm font-medium transition-colors duration-150 sm:pb-3 ${
+                      active
+                        ? 'border-accent text-ink'
+                        : 'border-transparent text-muted hover:border-line-strong hover:text-ink'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
           </nav>
 
-          {/* Right Controls: GitHub + Theme + Language */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-blue-500/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-              title="GitHub Repository"
-              aria-label="GitHub Repository"
+              aria-label={t.githubRepo}
+              title={t.githubRepo}
+              className="inline-flex items-center justify-center rounded-md border border-line bg-surface p-1.5 text-muted transition-colors duration-150 hover:border-line-strong hover:text-ink"
             >
-              <Github className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">GitHub</span>
+              <Github className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <button
+              type="button"
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-blue-500/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label="Toggle theme"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-line-strong hover:bg-panel"
+              title={theme === 'dark' ? t.switchToLight : t.switchToDark}
+              aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}
             >
               {theme === 'dark' ? (
-                <>
-                  <Sun className="h-3.5 w-3.5 text-amber-400" />
-                  <span className="hidden sm:inline">Light</span>
-                </>
+                <Sun className="h-3.5 w-3.5 text-clay" aria-hidden="true" />
               ) : (
-                <>
-                  <Moon className="h-3.5 w-3.5 text-blue-600" />
-                  <span className="hidden sm:inline">Dark</span>
-                </>
+                <Moon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               )}
+              <span className="hidden sm:inline">{theme === 'dark' ? t.themeLight : t.themeDark}</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setLang((prev) => (prev === 'en' ? 'id' : 'en'))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-500/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-              title="Switch CV Language"
+              aria-label={t.switchLanguage}
+              title={t.switchLanguage}
+              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-line-strong hover:bg-panel"
             >
-              <Globe className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <Globe className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               {lang.toUpperCase()}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {loading ? (
-          <div className="flex h-64 items-center justify-center text-sm text-slate-500 dark:text-slate-400">
-            Loading dashboard data...
+          <div
+            role="status"
+            className="flex h-64 items-center justify-center text-sm text-muted"
+          >
+            {t.loading}
           </div>
+        ) : loadError ? (
+          <section className="mx-auto flex min-h-64 max-w-xl flex-col items-start justify-center gap-4" role="alert">
+            <p className="text-sm text-danger">{t.loadFailed}</p>
+            <button
+              type="button"
+              onClick={loadAll}
+              className="rounded-md border border-line-strong bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:bg-panel"
+            >
+              {t.retry}
+            </button>
+          </section>
         ) : (
           <>
             {activeTab === 'profile' && (
@@ -191,16 +235,18 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 py-5 text-center text-xs text-slate-500 dark:border-slate-900 dark:text-slate-500">
-        Built with React, Tailwind CSS, Recharts &amp; Python YAML/Markdown Sync •{' '}
-        <a
-          href={GITHUB_PROFILE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="font-medium text-blue-600 hover:underline dark:text-blue-400"
-        >
-          github.com/bhumi0624
-        </a>
+      <footer className="mt-16 border-t border-line">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>{t.footerBuilt}</p>
+          <a
+            href={GITHUB_PROFILE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-accent underline-offset-4 hover:underline"
+          >
+            github.com/bhumi0624
+          </a>
+        </div>
       </footer>
     </div>
   )

@@ -12,18 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import {
-  BarChart3,
-  Check,
-  Code2,
-  Copy,
-  Database,
-  FileSpreadsheet,
-  GitBranch,
-  Github,
-  Layers,
-  Sliders,
-} from 'lucide-react'
+import { Check, Copy, Github } from 'lucide-react'
 import { GITHUB_REPO_URL, UI_TEXT } from '../i18n'
 
 const CODE_SNIPPETS = {
@@ -89,6 +78,8 @@ def validate_drilling_batch(collar_df: pd.DataFrame, assay_df: pd.DataFrame) -> 
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+const EYEBROW = 'text-[11px] font-medium uppercase tracking-[0.14em] text-clay'
+
 export default function PortfolioProjects({ drilling, lang, theme }) {
   const [clientFilter, setClientFilter] = useState('ALL')
   const [monthlyCapacity, setMonthlyCapacity] = useState(56)
@@ -96,15 +87,37 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
   const [copiedCode, setCopiedCode] = useState(false)
 
   const t = (UI_TEXT[lang] || UI_TEXT.en).portfolio
+  const months = t.months || MONTHS
   const isDark = theme === 'dark'
 
-  const chartTheme = {
-    grid: isDark ? '#1e293b' : '#e2e8f0',
-    axis: isDark ? '#94a3b8' : '#64748b',
-    tooltipBg: isDark ? '#0f172a' : '#ffffff',
-    tooltipBorder: isDark ? '#334155' : '#cbd5e1',
-    tooltipText: isDark ? '#f1f5f9' : '#0f172a',
+  const chartTheme = isDark
+    ? {
+        grid: '#2f3225',
+        axis: '#ada994',
+        tooltipBg: '#1a1c15',
+        tooltipBorder: '#464a36',
+        tooltipText: '#efede2',
+        moss: '#a6c56e',
+        clay: '#e4a56b',
+      }
+    : {
+        grid: '#dcd6c5',
+        axis: '#575242',
+        tooltipBg: '#fffdf7',
+        tooltipBorder: '#c2bba7',
+        tooltipText: '#1c1b15',
+        moss: '#3f6212',
+        clay: '#b45309',
+      }
+
+  const tooltipStyle = {
+    backgroundColor: chartTheme.tooltipBg,
+    borderColor: chartTheme.tooltipBorder,
+    color: chartTheme.tooltipText,
+    borderRadius: '6px',
+    fontSize: '12px',
   }
+  const legendFormatter = (value) => <span style={{ color: chartTheme.axis }}>{value}</span>
 
   const filteredStats = useMemo(() => {
     if (!drilling?.rows) return { byYear: [], bySpacing: [], totals: { holes: 0, meters: 0, samples: 0, avgRec: 0 } }
@@ -174,7 +187,7 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
   const reclamationSim = useMemo(() => {
     const targetEnd = 670.24
     const actualMidYear = [32, 74, 118, 165, 212, 260] // Jan-Jun baseline
-    const series = MONTHS.map((m, idx) => {
+    const series = months.map((m, idx) => {
       const target = Math.round(((idx + 1) / 12) * targetEnd * 10) / 10
       const projected =
         idx < 6
@@ -190,7 +203,7 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
     const finalProjected = series[11].projected
     const finalGap = Math.round((targetEnd - finalProjected) * 10) / 10
     return { targetEnd, finalProjected, finalGap, series }
-  }, [monthlyCapacity])
+  }, [monthlyCapacity, months])
 
   const handleCopyCode = async () => {
     try {
@@ -203,136 +216,143 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Project 1: Interactive Drilling Performance Analytics */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-xl">
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 sm:flex-row sm:items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-              <BarChart3 className="h-4 w-4" />
-              {t.liveBadge}
-            </div>
-            <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+    <div className="space-y-16">
+      {/* Project 1: Drilling performance analytics */}
+      <section>
+        <div className="flex flex-col gap-5 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className={EYEBROW}>{t.liveBadge}</p>
+            <h2 className="mt-2 font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
               {t.drillingTitle}
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {t.drillingSub}
-            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{t.drillingSub}</p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.siteFilter}>
             {[
-              { id: 'ALL', label: 'All Sites' },
+              { id: 'ALL', label: t.allSites },
               { id: 'PT. Perusahaan A', label: 'PT. Perusahaan A' },
               { id: 'PT. Perusahaan B', label: 'PT. Perusahaan B' },
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                onClick={() => setClientFilter(opt.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                  clientFilter === opt.id
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+            ].map((opt) => {
+              const active = clientFilter === opt.id
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setClientFilter(opt.id)}
+                  aria-pressed={active}
+                  className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+                    active
+                      ? 'border-brand bg-brand text-white'
+                      : 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        {/* Summary KPIs */}
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{t.drillHoles}</div>
-            <div className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+        {/* Summary ledger */}
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-line py-7 md:grid-cols-4">
+          <div className="border-l border-line pl-4">
+            <dt className="text-xs text-muted">{t.drillHoles}</dt>
+            <dd className="mt-1 font-display text-3xl leading-none tracking-tight text-ink tabular-nums">
               {filteredStats.totals.holes.toLocaleString()}
-            </div>
+            </dd>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{t.totalMeterage}</div>
-            <div className="mt-1 text-xl font-bold text-blue-600 dark:text-blue-400">
+          <div className="border-l border-line pl-4">
+            <dt className="text-xs text-muted">{t.totalMeterage}</dt>
+            <dd className="mt-1 font-display text-3xl leading-none tracking-tight text-ink tabular-nums">
               {filteredStats.totals.meters.toLocaleString()} m
-            </div>
+            </dd>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{t.assaySamples}</div>
-            <div className="mt-1 text-xl font-bold text-cyan-600 dark:text-cyan-400">
+          <div className="border-l border-line pl-4">
+            <dt className="text-xs text-muted">{t.assaySamples}</dt>
+            <dd className="mt-1 font-display text-3xl leading-none tracking-tight text-ink tabular-nums">
               {filteredStats.totals.samples.toLocaleString()}
-            </div>
+            </dd>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{t.weightedRecovery}</div>
-            <div className="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="border-l border-line pl-4">
+            <dt className="text-xs text-muted">{t.weightedRecovery}</dt>
+            <dd className="mt-1 font-display text-3xl leading-none tracking-tight text-accent tabular-nums">
               {filteredStats.totals.avgRec}%
-            </div>
+            </dd>
           </div>
-        </div>
+        </dl>
 
         {/* Charts */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50 lg:col-span-2">
-            <h3 className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
-              {t.annualChart}
-            </h3>
-            <div className="h-72 w-full">
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-medium text-ink">{t.annualChart}</h3>
+            <div className="mt-3 h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={filteredStats.byYear}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} />
-                  <XAxis dataKey="year" stroke={chartTheme.axis} fontSize={12} />
-                  <YAxis yAxisId="left" stroke="#3b82f6" fontSize={12} />
+                  <CartesianGrid vertical={false} stroke={chartTheme.grid} />
+                  <XAxis dataKey="year" stroke={chartTheme.axis} fontSize={12} tickLine={false} />
+                  <YAxis
+                    yAxisId="left"
+                    stroke={chartTheme.axis}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
                   <YAxis
                     yAxisId="right"
                     orientation="right"
                     domain={[95, 101]}
-                    stroke="#10b981"
+                    stroke={chartTheme.axis}
                     fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: chartTheme.tooltipBg,
-                      borderColor: chartTheme.tooltipBorder,
-                      color: chartTheme.tooltipText,
-                      borderRadius: '0.5rem',
-                      fontSize: '12px',
-                    }}
+                  <Tooltip contentStyle={tooltipStyle} itemStyle={{ color: chartTheme.tooltipText }} />
+                  <Legend wrapperStyle={{ fontSize: '12px' }} formatter={legendFormatter} />
+                  <Bar
+                    isAnimationActive={false}
+                    yAxisId="left"
+                    dataKey="meters"
+                    name={t.chartMeters}
+                    fill={chartTheme.moss}
+                    radius={[2, 2, 0, 0]}
                   />
-                  <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Bar yAxisId="left" dataKey="meters" name="Meters Drilled" fill="#3b82f6" radius={[4, 4, 0, 0]} />
                   <Line
+                    isAnimationActive={false}
                     yAxisId="right"
                     type="monotone"
                     dataKey="recovery"
-                    name="Recovery (%)"
-                    stroke="#10b981"
-                    strokeWidth={2.5}
-                    dot={{ r: 4 }}
+                    name={t.chartRecovery}
+                    stroke={chartTheme.clay}
+                    strokeWidth={2}
+                    dot={{ r: 3 }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-            <h3 className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
-              {t.spacingChart}
-            </h3>
-            <div className="h-72 w-full">
+          <div>
+            <h3 className="text-sm font-medium text-ink">{t.spacingChart}</h3>
+            <div className="mt-3 h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={filteredStats.bySpacing}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} />
-                  <XAxis dataKey="spacing" stroke={chartTheme.axis} fontSize={12} />
-                  <YAxis stroke={chartTheme.axis} fontSize={12} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: chartTheme.tooltipBg,
-                      borderColor: chartTheme.tooltipBorder,
-                      color: chartTheme.tooltipText,
-                      borderRadius: '0.5rem',
-                      fontSize: '12px',
-                    }}
+                  <CartesianGrid vertical={false} stroke={chartTheme.grid} />
+                  <XAxis dataKey="spacing" stroke={chartTheme.axis} fontSize={12} tickLine={false} />
+                  <YAxis
+                    stroke={chartTheme.axis}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
                   />
-                  <Bar dataKey="samples" name="Total Samples" fill="#06b6d4" radius={[4, 4, 0, 0]} />
+                  <Tooltip contentStyle={tooltipStyle} itemStyle={{ color: chartTheme.tooltipText }} />
+                  <Bar
+                    isAnimationActive={false}
+                    dataKey="samples"
+                    name={t.chartTotalSamples}
+                    fill={chartTheme.clay}
+                    radius={[2, 2, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -340,204 +360,195 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
         </div>
       </section>
 
-      {/* Project 2: Interactive Reclamation Strategic Simulator */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-xl">
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800 md:flex-row md:items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              <FileSpreadsheet className="h-4 w-4" />
-              {t.simBadge}
+      {/* Project 2: Reclamation simulator */}
+      <section className="border-t border-line pt-12">
+        <div className="max-w-2xl">
+          <p className={EYEBROW}>{t.simBadge}</p>
+          <h2 className="mt-2 font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+            {t.simTitle}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{t.simSub}</p>
+        </div>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-8">
+            <div className="h-72 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={reclamationSim.series}>
+                  <CartesianGrid vertical={false} stroke={chartTheme.grid} />
+                  <XAxis dataKey="month" stroke={chartTheme.axis} fontSize={12} tickLine={false} />
+                  <YAxis stroke={chartTheme.axis} fontSize={12} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={tooltipStyle} itemStyle={{ color: chartTheme.tooltipText }} />
+                  <Legend wrapperStyle={{ fontSize: '12px' }} formatter={legendFormatter} />
+                  <Area
+                    isAnimationActive={false}
+                    type="monotone"
+                    dataKey="projected"
+                    name={t.chartProjected}
+                    fill={chartTheme.moss}
+                    fillOpacity={0.16}
+                    stroke={chartTheme.moss}
+                    strokeWidth={2}
+                  />
+                  <Line
+                    isAnimationActive={false}
+                    type="monotone"
+                    dataKey="target"
+                    name={t.chartTarget}
+                    stroke={chartTheme.clay}
+                    strokeWidth={2}
+                    strokeDasharray="5 5"
+                    dot={false}
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
             </div>
-            <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-              {t.simTitle}
-            </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {t.simSub}
-            </p>
           </div>
 
-          <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/70 sm:min-w-72">
-            <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-                <Sliders className="h-3.5 w-3.5 text-emerald-500" />
-                {t.simCapacityLabel}
-              </span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                {monthlyCapacity} Ha / mo
-              </span>
-            </div>
+          <div className="rounded-lg border border-line bg-surface p-5 lg:col-span-4">
+            <label htmlFor="sim-capacity" className="block text-sm font-medium text-ink">
+              {t.simCapacityLabel}
+            </label>
+            <output
+              htmlFor="sim-capacity"
+              className="mt-1 block font-display text-3xl leading-none tracking-tight text-accent tabular-nums"
+            >
+              {monthlyCapacity} {t.simUnit}
+            </output>
             <input
+              id="sim-capacity"
               type="range"
               min="30"
               max="95"
               step="2"
               value={monthlyCapacity}
               onChange={(e) => setMonthlyCapacity(Number(e.target.value))}
-              className="accent-emerald-500"
+              className="mt-4 w-full accent-[#3f6212] dark:accent-[#a6c56e]"
             />
-          </div>
-        </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{t.simTargetLabel}</div>
-            <div className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-              {reclamationSim.targetEnd} Ha
-            </div>
+            <dl className="mt-5 space-y-3 border-t border-line pt-4 text-sm">
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-muted">{t.simTargetLabel}</dt>
+                <dd className="font-display text-lg text-ink tabular-nums">{reclamationSim.targetEnd} Ha</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-muted">{t.simProjectedLabel}</dt>
+                <dd className="font-display text-lg text-accent tabular-nums">
+                  {reclamationSim.finalProjected} Ha
+                </dd>
+              </div>
+              <div className="border-t border-line pt-3">
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted">{t.simGapLabel}</dt>
+                  <span
+                    className={`rounded-sm border px-2 py-0.5 text-[11px] font-medium ${
+                      reclamationSim.finalGap <= 0
+                        ? 'border-accent-line bg-accent-soft text-accent'
+                        : 'border-clay-line bg-clay-soft text-clay'
+                    }`}
+                  >
+                    {reclamationSim.finalGap <= 0 ? t.simOnTrack : t.simDeficit}
+                  </span>
+                </div>
+                <dd
+                  className={`mt-1 font-display text-2xl tabular-nums ${
+                    reclamationSim.finalGap <= 0 ? 'text-accent' : 'text-clay'
+                  }`}
+                >
+                  {reclamationSim.finalGap > 0
+                    ? `-${reclamationSim.finalGap} Ha`
+                    : `+${Math.abs(reclamationSim.finalGap)} Ha`}
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="text-xs text-slate-500 dark:text-slate-400">{t.simProjectedLabel}</div>
-            <div className="mt-1 text-xl font-bold text-blue-600 dark:text-blue-400">
-              {reclamationSim.finalProjected} Ha
-            </div>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>{t.simGapLabel}</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                  reclamationSim.finalGap <= 0
-                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                    : 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
-                }`}
-              >
-                {reclamationSim.finalGap <= 0 ? t.simOnTrack : t.simDeficit}
-              </span>
-            </div>
-            <div
-              className={`mt-1 text-xl font-bold ${
-                reclamationSim.finalGap <= 0
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-amber-600 dark:text-amber-400'
-              }`}
-            >
-              {reclamationSim.finalGap > 0 ? `-${reclamationSim.finalGap} Ha` : `+${Math.abs(reclamationSim.finalGap)} Ha`}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 h-64 w-full rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={reclamationSim.series}>
-              <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} />
-              <XAxis dataKey="month" stroke={chartTheme.axis} fontSize={12} />
-              <YAxis stroke={chartTheme.axis} fontSize={12} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: chartTheme.tooltipBg,
-                  borderColor: chartTheme.tooltipBorder,
-                  color: chartTheme.tooltipText,
-                  borderRadius: '0.5rem',
-                  fontSize: '12px',
-                }}
-              />
-              <Legend wrapperStyle={{ fontSize: '12px' }} />
-              <Area
-                type="monotone"
-                dataKey="projected"
-                name="Projected Cumulative (Ha)"
-                fill="#10b981"
-                fillOpacity={0.18}
-                stroke="#10b981"
-                strokeWidth={2.5}
-              />
-              <Line
-                type="monotone"
-                dataKey="target"
-                name="Jamrek Target Trajectory (Ha)"
-                stroke="#3b82f6"
-                strokeWidth={2}
-                strokeDasharray="5 5"
-                dot={false}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
         </div>
       </section>
 
-      {/* Project 3: Code & Validation Queries + DB Architecture */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none lg:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                <Code2 className="h-4 w-4" />
-                {t.codeBadge}
-              </div>
-              <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                {t.codeTitle}
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t.codeSub}</p>
+      {/* Project 3: Code & Database architecture */}
+      <section className="border-t border-line pt-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className={EYEBROW}>{t.codeBadge}</p>
+            <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-ink">
+              {t.codeTitle}
+            </h3>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t.codeSub}</p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {Object.entries(CODE_SNIPPETS).map(([key, item]) => {
+                const active = activeCode === key
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActiveCode(key)}
+                    aria-pressed={active}
+                    className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+                      active
+                        ? 'border-brand bg-brand text-white'
+                        : 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <pre className="mt-4 overflow-x-auto rounded-lg border border-line bg-[#14160f] p-4 font-mono text-xs leading-relaxed text-[#e8e5d8]">
+              <code>{CODE_SNIPPETS[activeCode].code}</code>
+            </pre>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={handleCopyCode}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-line-strong hover:bg-panel"
               >
-                {copiedCode ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedCode ? 'Copied' : t.copyCode}
+                {copiedCode ? (
+                  <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span aria-live="polite">{copiedCode ? t.copied : t.copyCode}</span>
               </button>
               <a
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white transition hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-brand-hover"
               >
-                <Github className="h-3.5 w-3.5" />
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
                 {t.viewGithub}
               </a>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {Object.entries(CODE_SNIPPETS).map(([key, item]) => (
-              <button
-                key={key}
-                onClick={() => setActiveCode(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                  activeCode === key
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <aside className="rounded-lg border border-line bg-surface p-5 lg:col-span-5">
+            <p className={EYEBROW}>{t.dbBadge}</p>
+            <h3 className="mt-2 font-display text-2xl leading-tight tracking-tight text-ink">
+              {t.dbTitle}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{t.dbDesc}</p>
 
-          <pre className="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-slate-200">
-            <code>{CODE_SNIPPETS[activeCode].code}</code>
-          </pre>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-            <Database className="h-4 w-4" />
-            Database &amp; QA/QC Architecture
-          </div>
-          <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-            Centralized Exploration RDBMS
-          </h3>
-          <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            Relational schema design enforcing 100% referential integrity across multi-site nickel laterite drilling before 3D implicit modeling in Leapfrog Geo.
-          </p>
-          <div className="mt-4 space-y-2.5 text-xs">
-            <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
-              <GitBranch className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
-              <span>
-                <strong className="text-slate-900 dark:text-white">Schema Hierarchy:</strong> Collar (PK: hole_id) → Survey → Lithology (Limonite/Saprolite/Bedrock) → Lab Assay → QA/QC (Standards, Blanks, Duplicates)
-              </span>
-            </div>
-            <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
-              <Layers className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
-              <span>
-                <strong className="text-slate-900 dark:text-white">Automated Checks:</strong> Interval overlap detection, total depth mismatch validation, negative grade flags, and RKAB export automation.
-              </span>
-            </div>
-          </div>
-        </section>
-      </div>
+            <ol className="mt-5 space-y-4">
+              <li className="border-t border-line pt-4">
+                <span className="font-display text-lg text-clay">01</span>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  <strong className="font-medium text-ink">{t.dbStep1Title}</strong> {t.dbStep1Desc}
+                </p>
+              </li>
+              <li className="border-t border-line pt-4">
+                <span className="font-display text-lg text-clay">02</span>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  <strong className="font-medium text-ink">{t.dbStep2Title}</strong> {t.dbStep2Desc}
+                </p>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </section>
     </div>
   )
 }

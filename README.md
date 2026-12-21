@@ -11,8 +11,8 @@ Interactive web dashboard and technical portfolio built with **React, Vite, Tail
    - Interactive **Nickel Laterite Drilling & Core Recovery Analytics (2020–2024)** powered by real aggregated drilling statistics (`1,736` holes, `39,251.85 m`, `42,746` samples, `98.94%` avg recovery) with site filters.
    - Case studies on the **Integrated Reclamation Strategic Dashboard (1,789.70 Ha)** and **PostgreSQL / QA-QC Exploration Database Architecture**.
 3. **Privacy-Aware Job Application Tracker (`Job Tracker`):**
-   - **Localhost (`Private Local Mode`):** Reads `public/data/tracker_private.json` synced directly from Obsidian vault Markdown frontmatter (gitignored so personal applications stay private).
-   - **GitHub Pages (`Public Demo Mode`):** Automatically falls back to `public/data/tracker_demo.json` with anonymized sample pipeline data.
+   - **Localhost (`Private Local Mode`):** Reads the gitignored `.local-data/tracker_private.json` through the Vite localhost bridge. The file is outside `public/` and is never copied to the public build.
+   - **GitHub Pages (`Public Demo Mode`):** Uses only `public/data/tracker_demo.json`; private tracker data is not included in `dist/`.
 
 ## Local Usage
 
@@ -27,6 +27,12 @@ npm run dev
 npm run build
 ```
 
+## Local Tracker Bridge
+
+The private tracker is stored at `.local-data/tracker_private.json`, outside Vite's public asset directory. `npm run sync` regenerates it from the Obsidian application notes, while the Vite development server exposes it only through `/api/tracker/data` on localhost. Do not expose the development server to a public network. The production build has no bridge and serves only the anonymized demo tracker.
+
+Python dependencies for the sync and bridge scripts are `PyYAML` and the Python standard library. Install the dependency if needed with `python3 -m pip install PyYAML`.
+
 ## GitHub Pages Deployment
 
-Push to the `main` branch — `.github/workflows/deploy.yml` automatically builds and deploys `dist/` to GitHub Pages.
+Push to the `main` branch — `.github/workflows/deploy.yml` automatically builds and deploys `dist/` to GitHub Pages. The deployment should contain `tracker_demo.json` only; `npm run build` removes and recreates `dist/` from public assets.

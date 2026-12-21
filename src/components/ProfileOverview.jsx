@@ -1,20 +1,13 @@
 import { useState } from 'react'
 import {
-  Award,
-  Briefcase,
   Check,
-  CheckCircle2,
   Copy,
-  Database,
   Download,
   ExternalLink,
   Github,
-  GraduationCap,
-  Layers,
   Mail,
   MapPin,
   Phone,
-  Sparkles,
 } from 'lucide-react'
 import { GITHUB_PROFILE_URL, UI_TEXT } from '../i18n'
 
@@ -35,15 +28,15 @@ const ROLE_HIGHLIGHTS = {
   },
   id: {
     all: {
-      badge: 'Geologist & Mining Data Analyst',
+      badge: 'Geologist & Analis Data Tambang',
       note: 'Memadukan >6 tahun pengalaman eksplorasi nikel laterit & mangan dengan PostgreSQL, Python, Power BI, dan pemodelan 3D.',
     },
     geologist: {
-      badge: 'Senior Exploration & Database Geologist',
+      badge: 'Senior Geologist Eksplorasi & Basis Data',
       note: 'Section Head Resource Development memimpin 995+ titik bor, tata kelola QA/QC, Leapfrog Geo 3D, Surpac, ArcGIS, dan pelaporan KCMI/JORC.',
     },
     analyst: {
-      badge: 'Mining Data Analyst & BI Developer',
+      badge: 'Analis Data Tambang & Pengembang BI',
       note: 'Membangun Integrated Reclamation Dashboard 1.789,70 Ha (Power Pivot, Advanced DAX, FIFO/COGS) dan mengelola 42.746+ data sampel.',
     },
   },
@@ -62,6 +55,10 @@ const CV_DOWNLOADS = {
   ],
 }
 
+const SECTION_LABEL = 'text-[11px] font-medium uppercase tracking-[0.14em] text-muted'
+const SECONDARY_BTN =
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-line-strong hover:bg-panel'
+
 export default function ProfileOverview({ profile, lang, drilling }) {
   const [focus, setFocus] = useState('all')
   const [expFilter, setExpFilter] = useState('all')
@@ -71,7 +68,18 @@ export default function ProfileOverview({ profile, lang, drilling }) {
 
   const t = (UI_TEXT[lang] || UI_TEXT.en).profile
   const roleMap = ROLE_HIGHLIGHTS[lang] || ROLE_HIGHLIGHTS.en
-  const { personal, summary, summary_teknis, key_metrics, tech_badges, experiences, education, trainings, skills, languages } = profile
+  const {
+    personal,
+    summary,
+    summary_teknis,
+    key_metrics,
+    tech_badges,
+    experiences,
+    education,
+    trainings,
+    skills,
+    languages,
+  } = profile
   const cvButtons = CV_DOWNLOADS[lang] || CV_DOWNLOADS.en
 
   const handleCopyEmail = async () => {
@@ -96,321 +104,328 @@ export default function ProfileOverview({ profile, lang, drilling }) {
   const grandTotal = drilling?.grand_total
 
   return (
-    <div className="space-y-6">
-      {/* Hero Section */}
-      <section className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/70 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/40 dark:shadow-xl">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <img
-              src="./avatar.jpg"
-              alt={personal.name}
-              className="h-24 w-24 rounded-2xl border-2 border-blue-500/40 object-cover shadow-md"
-            />
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-700 dark:text-blue-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                {roleMap[focus].badge}
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                {personal.name}
-              </h1>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                  {personal.location}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <a
-                    href={`mailto:${personal.email}`}
-                    className="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-300"
-                  >
-                    <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                    {personal.email}
-                  </a>
-                  <button
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-blue-500/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                    title={t.copyEmail}
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-3 w-3 text-emerald-500" />
-                        {t.copied}
-                      </>
-                    ) : (
-                      <Copy className="h-3 w-3" />
-                    )}
-                  </button>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                  {personal.phone}
-                </span>
-                <a
-                  href={personal.linkedin_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                  LinkedIn <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={GITHUB_PROFILE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-800 hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-300"
-                >
-                  <Github className="h-3.5 w-3.5" /> {t.githubProfile} <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
+    <div className="space-y-14">
+      {/* Masthead */}
+      <section className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-clay">{t.eyebrow}</p>
+          <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl">
+            {personal.name}
+          </h1>
+          <p className="mt-3 text-base font-medium text-accent">{roleMap[focus].badge}</p>
+
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+              {personal.location}
+            </span>
+            <span className="inline-flex flex-wrap items-center gap-1.5">
+              <a
+                href={`mailto:${personal.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-ink"
+              >
+                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                {personal.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={t.copyEmail}
+                className="ml-1 inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-muted transition-colors duration-150 hover:border-line-strong hover:text-ink"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="h-3 w-3 text-accent" aria-hidden="true" />
+                    <span aria-live="polite">{t.copied}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" aria-hidden="true" />
+                    {t.copyEmail}
+                  </>
+                )}
+              </button>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span className="tabular-nums">{personal.phone}</span>
+            </span>
+            <a
+              href={personal.linkedin_url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-accent hover:underline"
+            >
+              LinkedIn <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-ink hover:underline"
+            >
+              <Github className="h-3.5 w-3.5" aria-hidden="true" /> {t.githubProfile}{' '}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
-          {/* Language-Synced Download CV Actions */}
-          <div className="flex flex-col gap-2 sm:items-end">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {t.downloadTitle}
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {cvButtons.map((btn) => (
-                <a
-                  key={btn.href}
-                  href={btn.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={
-                    btn.primary
-                      ? 'inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-500'
-                      : 'inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800'
-                  }
-                >
-                  <Download className="h-3.5 w-3.5" /> {btn.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Role Focus Switcher */}
-        <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800/80">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {t.perspective}
-            </span>
-            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-950/60">
+          <div className="mt-7 border-t border-line pt-5">
+            <span className={SECTION_LABEL}>{t.perspective}</span>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               {[
                 { id: 'all', label: t.perspectives.all },
                 { id: 'geologist', label: t.perspectives.geologist },
                 { id: 'analyst', label: t.perspectives.analyst },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setFocus(item.id)}
-                  className={`rounded-md px-3 py-1 text-xs font-medium transition ${
-                    focus === item.id
-                      ? 'bg-blue-600 text-white shadow'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+              ].map((item) => {
+                const active = focus === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFocus(item.id)}
+                    aria-pressed={active}
+                    className={`border-b-2 pb-1 text-sm font-medium transition-colors duration-150 ${
+                      active
+                        ? 'border-accent text-ink'
+                        : 'border-transparent text-muted hover:text-ink'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
             </div>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              {focus === 'all' ? summary_teknis || summary : roleMap[focus].note}
+            </p>
           </div>
-          <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            {focus === 'all' ? summary_teknis || summary : roleMap[focus].note}
-          </p>
+        </div>
+
+        <div className="lg:col-span-4 lg:justify-self-end">
+          <figure className="w-36 overflow-hidden rounded-lg border border-line bg-panel sm:w-48 lg:w-56">
+            <img
+              src="./avatar.jpg"
+              alt={personal.name}
+              width="1088"
+              height="1456"
+              className="block h-auto w-full"
+            />
+          </figure>
         </div>
       </section>
 
-      {/* KPI Metrics Row */}
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {/* Download CV actions */}
+      <section className="flex flex-col gap-3 border-y border-line py-5 md:flex-row md:items-center md:justify-between">
+        <span className={SECTION_LABEL}>{t.downloadTitle}</span>
+        <div className="flex flex-wrap gap-2">
+          {cvButtons.map((btn) => (
+            <a
+              key={btn.href}
+              href={btn.href}
+              target="_blank"
+              rel="noreferrer"
+              className={
+                btn.primary
+                  ? 'inline-flex items-center gap-1.5 rounded-md bg-brand px-3.5 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-brand-hover'
+                  : SECONDARY_BTN
+              }
+            >
+              <Download className="h-4 w-4" aria-hidden="true" /> {btn.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Metric ledger — first metric dominant */}
+      <section aria-label={t.keyMetricsLabel} className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-6">
         {(key_metrics || []).map((m, idx) => (
           <div
             key={idx}
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none"
+            className={`border-l border-line pl-4 ${idx === 0 ? 'col-span-2 lg:col-span-2' : 'lg:col-span-1'}`}
           >
-            <div className="text-xl font-bold text-blue-600 dark:text-blue-400 sm:text-2xl">{m.value}</div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{m.label}</div>
+            <div
+              className={`font-display leading-none tracking-tight text-ink tabular-nums ${
+                idx === 0 ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl'
+              }`}
+            >
+              {m.value}
+            </div>
+            <div className="mt-2 text-xs text-muted">{m.label}</div>
           </div>
         ))}
       </section>
 
       {grandTotal && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-50 px-4 py-3 text-xs text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/5 dark:text-emerald-300">
-          <span className="font-medium">{t.verifiedDrilling}</span>
-          <span className="font-semibold">
-            {grandTotal.holes.toLocaleString()} Holes • {grandTotal.meters.toLocaleString()} m •{' '}
-            {grandTotal.samples.toLocaleString()} Samples • {grandTotal.avg_recovery}% Avg Recovery
+        <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg border border-accent-line bg-accent-soft px-4 py-3">
+          <span className="text-sm font-medium text-ink">{t.verifiedDrilling}</span>
+          <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink tabular-nums">
+            <span>
+              <span className="font-display text-base">{grandTotal.holes.toLocaleString()}</span>{' '}
+              {t.verifiedHoles}
+            </span>
+            <span>
+              <span className="font-display text-base">{grandTotal.meters.toLocaleString()}</span>{' '}
+              {t.verifiedMeters}
+            </span>
+            <span>
+              <span className="font-display text-base">{grandTotal.samples.toLocaleString()}</span>{' '}
+              {t.verifiedSamples}
+            </span>
+            <span>
+              <span className="font-display text-base">{grandTotal.avg_recovery}%</span>{' '}
+              {t.verifiedRecovery}
+            </span>
           </span>
-        </div>
+        </section>
       )}
 
-      {/* Tech Stack Badges */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none">
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-          <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-          {t.coreStack}
-        </h2>
-        <div className="flex flex-wrap gap-2">
+      {/* Tech stack */}
+      <section className="max-w-4xl">
+        <h2 className={SECTION_LABEL}>{t.coreStack}</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
           {(tech_badges || []).map((badge, i) => (
-            <span
+            <li
               key={i}
-              className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200"
+              className="rounded-sm border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink"
             >
               {badge}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Main 2-Column Body: Timeline + Skills/Education */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Career Timeline */}
-        <section className="space-y-4 lg:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-white">
-              <Briefcase className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-              {t.timeline}
-            </h2>
-            <div className="flex flex-wrap gap-1.5">
+      {/* Timeline + record sheet */}
+      <div className="grid gap-10 lg:grid-cols-12">
+        <section className="lg:col-span-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="font-display text-2xl tracking-tight text-ink">{t.timeline}</h2>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.timeline}>
               {[
                 { id: 'all', label: t.filters.all },
                 { id: 'data', label: t.filters.data },
                 { id: 'modeling', label: t.filters.modeling },
                 { id: 'field', label: t.filters.field },
-              ].map((f) => (
-                <button
-                  key={f.id}
-                  onClick={() => setExpFilter(f.id)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    expFilter === f.id
-                      ? 'bg-blue-600 text-white'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
+              ].map((f) => {
+                const active = expFilter === f.id
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setExpFilter(f.id)}
+                    aria-pressed={active}
+                    className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                      active
+                        ? 'border-brand bg-brand text-white'
+                        : 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
-          <div className="space-y-4">
+          <ol className="mt-5 border-t border-line">
             {filteredExperiences.map((exp) => {
               const bullets = exp.bullets_teknis || exp.bullets || []
               const isBreak = exp.type === 'career_break'
               return (
-                <div
+                <li
                   key={exp.id}
-                  className={`rounded-xl border p-5 shadow-sm transition dark:shadow-none ${
-                    isBreak
-                      ? 'border-amber-300 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/5'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/75 dark:hover:border-slate-700'
+                  className={`grid gap-1.5 border-b border-line py-5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6 ${
+                    isBreak ? 'bg-clay-soft px-3' : ''
                   }`}
                 >
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                    <div>
-                      <h3 className="text-base font-semibold text-slate-900 dark:text-white">{exp.title}</h3>
-                      {exp.company && (
-                        <p className="text-sm font-medium text-blue-600 dark:text-blue-400">{exp.company}</p>
-                      )}
-                    </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 sm:text-right">
-                      <div className="font-medium text-slate-700 dark:text-slate-300">{exp.date}</div>
-                      {exp.location && <div>{exp.location}</div>}
-                    </div>
+                  <div className="text-xs text-muted sm:pt-1">
+                    <div className="font-medium text-ink tabular-nums">{exp.date}</div>
+                    {exp.location && <div>{exp.location}</div>}
                   </div>
+                  <div>
+                    {isBreak && (
+                      <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-clay">
+                        {t.careerBreak}
+                      </div>
+                    )}
+                    <h3 className="font-display text-lg leading-snug text-ink">{exp.title}</h3>
+                    {exp.company && <p className="mt-0.5 text-sm font-medium text-accent">{exp.company}</p>}
 
-                  {isBreak ? (
-                    <p className="mt-2.5 text-sm text-slate-700 dark:text-slate-300">
-                      {exp.short_description_teknis || exp.short_description}
-                    </p>
-                  ) : (
-                    <ul className="mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                      {bullets.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                    {isBreak ? (
+                      <p className="mt-2 text-sm leading-relaxed text-ink">
+                        {exp.short_description_teknis || exp.short_description}
+                      </p>
+                    ) : (
+                      <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-muted">
+                        {bullets.map((b, i) => (
+                          <li key={i} className="flex gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                            />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
               )
             })}
-          </div>
+          </ol>
         </section>
 
-        {/* Right Sidebar: Skills, Education, Certifications */}
-        <aside className="space-y-5">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-none">
-            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white">
-              <Database className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              {t.competencies}
-            </h2>
-            <div className="space-y-3">
+        <aside className="space-y-6 lg:col-span-4 lg:border-l lg:border-line lg:pl-8">
+          <div>
+            <h2 className={SECTION_LABEL}>{t.competencies}</h2>
+            <div className="mt-3 space-y-3">
               {(skills || []).map((s, i) => (
-                <div key={i} className="border-b border-slate-100 pb-2.5 last:border-0 last:pb-0 dark:border-slate-800/80">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
-                    {s.category}
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{s.description}</p>
+                <div key={i}>
+                  <div className="text-sm font-medium text-ink">{s.category}</div>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">{s.description}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {education && (
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-none">
-              <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white">
-                <GraduationCap className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                {t.education}
-              </h2>
-              <div className="text-sm font-semibold text-slate-900 dark:text-white">{education.degree}</div>
-              <div className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                {education.university} • {education.year}
+            <div className="border-t border-line pt-5">
+              <h2 className={SECTION_LABEL}>{t.education}</h2>
+              <div className="mt-3 text-sm font-medium text-ink">{education.degree}</div>
+              <div className="text-xs text-muted">
+                {education.university} · {education.year}
               </div>
-              <div className="mt-1.5 inline-block rounded bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-                GPA: {education.gpa}
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              <div className="mt-1 text-xs font-medium text-accent tabular-nums">GPA {education.gpa}</div>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
                 {education.thesis_teknis || education.thesis}
               </p>
             </div>
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-none">
-            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white">
-              <Award className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              {t.certifications}
-            </h2>
-            <div className="space-y-2.5">
+          <div className="border-t border-line pt-5">
+            <h2 className={SECTION_LABEL}>{t.certifications}</h2>
+            <ul className="mt-3 space-y-2.5">
               {(trainings || []).map((tItem, i) => (
-                <div key={i} className="flex items-start justify-between gap-2 text-xs">
+                <li key={i} className="flex items-start justify-between gap-3 text-xs">
                   <div>
-                    <div className="font-medium text-slate-800 dark:text-slate-200">{tItem.name}</div>
-                    <div className="text-slate-500 dark:text-slate-400">{tItem.provider}</div>
+                    <div className="font-medium text-ink">{tItem.name}</div>
+                    <div className="text-muted">{tItem.provider}</div>
                   </div>
-                  <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                    {tItem.year}
-                  </span>
-                </div>
+                  <span className="shrink-0 text-muted tabular-nums">{tItem.year}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-none">
-            <h2 className="mb-2 text-sm font-semibold text-slate-900 dark:text-white">
-              {t.languages}
-            </h2>
-            <div className="space-y-1.5 text-xs">
+          <div className="border-t border-line pt-5">
+            <h2 className={SECTION_LABEL}>{t.languages}</h2>
+            <dl className="mt-3 space-y-1.5 text-xs">
               {(languages || []).map((l, i) => (
-                <div key={i} className="flex justify-between text-slate-700 dark:text-slate-300">
-                  <span className="font-medium text-slate-900 dark:text-white">{l.name}</span>
-                  <span className="text-slate-500 dark:text-slate-400">{l.level_short}</span>
+                <div key={i} className="flex justify-between gap-3">
+                  <dt className="font-medium text-ink">{l.name}</dt>
+                  <dd className="text-muted">{l.level_short}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </aside>
       </div>
