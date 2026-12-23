@@ -39,6 +39,7 @@ test('public metadata and profile use current, anonymized copy', () => {
     assert.equal(locale.references.length, 2)
     assert.match(JSON.stringify(locale.references), /M\. Syukran Adriansyah/)
     assert.match(JSON.stringify(locale.references), /Erick Syarifudin/)
+    assert.match(JSON.stringify(locale.references), /Direct Supervisor|Atasan Langsung/)
   }
   assert.match(readFileSync(path.join(root, 'src', 'App.jsx'), 'utf8'), /requestFullCV/)
   assert.match(metadata, /favicon-48\.png/)

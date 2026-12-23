@@ -371,7 +371,8 @@
       {
         "name": "Ir. M. Syukran Adriansyah, ST., MT., IPM., CP",
         "title": "Superintendent Exploration",
-        "organization": "PT. Dua Delapan Resources"
+        "organization": "PT. Dua Delapan Resources",
+        "relationship": "Direct Supervisor"
       },
       {
         "name": "Ir. Erick Syarifudin, ST, MT, IPP",
@@ -749,7 +750,8 @@
       {
         "name": "Ir. M. Syukran Adriansyah, ST., MT., IPM., CP",
         "title": "Superintendent Exploration",
-        "organization": "PT. Dua Delapan Resources"
+        "organization": "PT. Dua Delapan Resources",
+        "relationship": "Atasan Langsung"
       },
       {
         "name": "Ir. Erick Syarifudin, ST, MT, IPP",
