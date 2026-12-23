@@ -26,6 +26,16 @@ test('production build excludes all tracker data while local tracker data remain
   assert.equal(existsSync(path.join(root, 'public', 'data', 'tracker_demo.json')), true)
 })
 
+test('public metadata and profile use current, anonymized copy', () => {
+  const metadata = readFileSync(path.join(root, 'index.html'), 'utf8')
+  const profile = JSON.parse(readFileSync(path.join(root, 'public', 'data', 'profile.json'), 'utf8'))
+  assert.doesNotMatch(metadata, /job application tracker|39,251 m/i)
+  assert.match(metadata, /verified drilling analytics/i)
+  const publicText = JSON.stringify(profile)
+  assert.doesNotMatch(publicText, /Arga Morini|\bAMI\b|\bAMO\b/)
+  assert.doesNotMatch(publicText, /Perusahaan A \(Perusahaan A\)|Perusahaan B \(Perusahaan B\)/)
+})
+
 test('production assets do not contain private application identifiers', () => {
   const privateTracker = JSON.parse(readFileSync(path.join(root, '.local-data', 'tracker_private.json'), 'utf8'))
   const privateValues = privateTracker.applications

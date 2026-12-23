@@ -48,16 +48,17 @@ def clean_structure(obj):
 
 def anonymize_public_text(obj):
     replacements = (
-        ("PT. Perusahaan B", "Perusahaan B"),
-        ("PT. Perusahaan A", "Perusahaan A"),
-        ("PT. Perusahaan A", "Perusahaan A"),
-        ("PT. Perusahaan B", "Perusahaan B"),
-        ("Perusahaan A", "Perusahaan A"),
-        ("Perusahaan B", "Perusahaan B"),
+        ("PT. Arga Morini Indotama", "Perusahaan B"),
+        ("PT. Arga Morini Indah", "Perusahaan A"),
+        ("PT. AMO", "Perusahaan B"),
+        ("PT. AMI", "Perusahaan A"),
     )
     if isinstance(obj, str):
         for source, replacement in replacements:
             obj = obj.replace(source, replacement)
+        obj = re.sub(r"\s*\((?:AMI|AMO)\)", "", obj)
+        obj = re.sub(r"\bAMO\b", "Perusahaan B", obj)
+        obj = re.sub(r"\bAMI\b", "Perusahaan A", obj)
         return obj
     if isinstance(obj, list):
         return [anonymize_public_text(item) for item in obj]
