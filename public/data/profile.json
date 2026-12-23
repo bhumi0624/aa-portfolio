@@ -60,20 +60,20 @@
     "summary_teknis": "Geologist with a >6-year track record blending nickel laterite and manganese exploration with modern mining computational data skills. Career progression from field Geologist to Section Head Resource Development. Specializing in exploration workflow automation, relational databases (PostgreSQL/Access), 3D modeling with Leapfrog/Surpac, and executive strategic dashboard engineering using Power BI and Advanced DAX.",
     "key_metrics": [
       {
-        "value": "26,143+ m",
-        "label": "Total Drilling"
+        "value": "26,143.45 m",
+        "label": "Drilling as Section Head (2022–2024)"
       },
       {
         "value": "995 Holes",
-        "label": "Exploration Holes"
+        "label": "Holes as Section Head (2022–2024)"
       },
       {
         "value": "98.5% – 100%",
-        "label": "Core Recovery"
+        "label": "Core Recovery (Section Head Period)"
       },
       {
-        "value": "28,146+",
-        "label": "Assay Database"
+        "value": "28,146 Samples",
+        "label": "Samples as Section Head (2022–2024)"
       },
       {
         "value": "1,789 Ha",
@@ -183,7 +183,8 @@
         "date_short": "Jan 2022 – Dec 2024",
         "type": "normal",
         "bullets": [
-          "Managed simultaneous exploration programs for 2 companies (Perusahaan A & Perusahaan B) across 2 sites, encompassing 995 drill holes, 28,146 samples, and 26,143.45 meters of drilling with an average core recovery of 98.5%.",
+          "During the 2022–2024 Section Head tenure, managed simultaneous exploration programs across 2 sites, encompassing 995 drill holes, 28,146 samples, and 26,143.45 meters of drilling with an average core recovery of 98.5%.",
+          "Additionally consolidated the broader 2020–2024 drilling database: 1,736 holes, 39,251.85 m, and 42,746 samples.",
           "Led a cross-site exploration team of 6 Geologists and 6 drilling rigs (totaling >48 personnel), coordinating with survey supervisors and surveyors.",
           "Processed and visualized exploration data using ArcGIS and Leapfrog, producing geological models that improved resource confidence.",
           "Identified potential areas for mineral resource development, contributing to new exploration targets.",
@@ -192,13 +193,15 @@
           "Contributed to research and development (R&D) of exploration data management systems."
         ],
         "bullets_short": [
-          "Directed multi-site exploration drilling campaigns (995 drill holes, 26,000+ m) leading 48+ personnel.",
+          "Directed multi-site exploration drilling campaigns as Section Head (995 drill holes, 26,143.45 m; 2022–2024), leading 48+ personnel.",
+          "Compiled the broader 2020–2024 database: 1,736 holes, 39,251.85 m, and 42,746 samples.",
           "Geological 3D modeling and visualization using ArcGIS and Leapfrog.",
           "Drill planning and periodic executive reporting for strategic decision-making.",
           "Exploration database engineering utilizing PostgreSQL & MS Access."
         ],
         "bullets_teknis": [
-          "Massive Drilling Campaign Oversight: Directed simultaneous exploration programs across 2 concessions (Perusahaan A & Perusahaan B) comprising 995 drill holes, 26,143.45 m drilled, and 28,146 samples with an average core recovery of 98.5%.",
+          "Section Head Campaign Oversight (2022–2024): Directed simultaneous exploration programs across 2 concessions comprising 995 drill holes, 26,143.45 m drilled, and 28,146 samples with an average core recovery of 98.5%.",
+          "Historical Database Consolidation (2020–2024): Compiled a broader dataset totaling 1,736 holes, 39,251.85 m, and 42,746 samples.",
           "3D Geological Modeling & Resources: Constructed 3D implicit geological models and domain wireframes using Leapfrog Geo and ArcGIS, elevating resource classification confidence.",
           "Relational Database Engineering: Architected and maintained centralized multi-concession databases using PostgreSQL and MS Access, enforcing integrity across collar, survey, assay, and lithology tables.",
           "Cross-Site Leadership & Statutory Compliance: Led >48 personnel (6 site geologists, survey teams, 6 drilling rigs), authored drilling procedures, and compiled statutory RKAB and executive reports."
@@ -442,20 +445,20 @@
     "summary_teknis": "Geologist dengan rekam jejak >6 tahun yang memadukan eksplorasi nikel laterit dan mangan dengan keahlian komputasi data tambang modern. Progresi karir dari Geologist lapangan hingga Section Head Resource Development. Mengkhususkan diri pada otomatisasi alur kerja eksplorasi, basis data relasional (PostgreSQL/Access), pemodelan 3D Leapfrog/Surpac, dan pengembangan dashboard analitik eksekutif berbasis Power BI dan Advanced DAX.",
     "key_metrics": [
       {
-        "value": "26.143+ m",
-        "label": "Total Pemboran"
+        "value": "26.143,45 m",
+        "label": "Pemboran saat Menjabat Section Head (2022–2024)"
       },
       {
         "value": "995 Titik",
-        "label": "Titik Bor Selesai"
+        "label": "Titik Bor saat Menjabat Section Head (2022–2024)"
       },
       {
         "value": "98,5% – 100%",
-        "label": "Core Recovery"
+        "label": "Core Recovery saat Menjabat Section Head"
       },
       {
-        "value": "28.146+",
-        "label": "Database Sampel"
+        "value": "28.146 Sampel",
+        "label": "Sampel saat Menjabat Section Head (2022–2024)"
       },
       {
         "value": "1.789 Ha",
@@ -565,7 +568,8 @@
         "date_short": "Jan 2022 – Des 2024",
         "type": "normal",
         "bullets": [
-          "Mengelola program eksplorasi simultan untuk 2 perusahaan (Perusahaan A & Perusahaan B) di 2 site, mencakup 995 titik bor, 28.146 sampel, dan 26.143,45 meter pemboran dengan rata-rata core recovery 98,5%.",
+          "Selama menjabat sebagai Section Head pada 2022–2024, memimpin program eksplorasi simultan di 2 site, mencakup 995 titik bor, 28.146 sampel, dan 26.143,45 meter pemboran dengan rata-rata core recovery 98,5%.",
+          "Selain itu, mengompilasi database pemboran yang lebih luas untuk periode 2020–2024: 1.736 titik bor, 39.251,85 m, dan 42.746 sampel.",
           "Memimpin tim eksplorasi lintas site yang terdiri dari 6 Geologist dan 6 rig pemboran (total >48 personel), serta berkoordinasi dengan supervisor survei dan surveyor.",
           "Melakukan pengolahan dan visualisasi data eksplorasi menggunakan ArcGIS dan Leapfrog, menghasilkan model geologi yang meningkatkan keyakinan sumber daya.",
           "Menentukan area potensial untuk pengembangan sumber daya mineral, berkontribusi pada penambahan target eksplorasi baru.",
@@ -574,13 +578,15 @@
           "Berkontribusi dalam riset dan pengembangan (R&D) sistematika pengelolaan data eksplorasi."
         ],
         "bullets_short": [
-          "Memimpin kampanye pemboran multi-site (995 titik bor, 26.000+ m) dan tim >48 personel.",
+          "Memimpin kampanye pemboran multi-site sebagai Section Head (995 titik bor, 26.143,45 m; 2022–2024) dan tim >48 personel.",
+          "Mengompilasi database pemboran 2020–2024: 1.736 titik bor, 39.251,85 m, dan 42.746 sampel.",
           "Pemodelan dan visualisasi geologi dengan ArcGIS dan Leapfrog.",
           "Perencanaan pengeboran dan pelaporan rutin pengambilan keputusan.",
           "Manajemen database eksplorasi menggunakan PostgreSQL & MS Access."
         ],
         "bullets_teknis": [
-          "Supervisi Kampanye Pemboran Masif: Mengarahkan program eksplorasi simultan 2 IUP (Perusahaan A & Perusahaan B) mencakup 995 titik bor, 26.143,45 m, dan 28.146 sampel dengan rata-rata core recovery 98,5%.",
+          "Supervisi Kampanye sebagai Section Head (2022–2024): Mengarahkan program eksplorasi simultan di 2 IUP, mencakup 995 titik bor, 26.143,45 m, dan 28.146 sampel dengan rata-rata core recovery 98,5%.",
+          "Kompilasi Database Historis (2020–2024): Mengompilasi dataset lebih luas dengan total 1.736 titik bor, 39.251,85 m, dan 42.746 sampel.",
           "Pemodelan Geologi 3D & Sumber Daya: Membangun model geologi 3D implisit dan interpretasi zonasi laterit dengan Leapfrog Geo dan ArcGIS, meningkatkan confidence level estimasi sumber daya.",
           "Arsitektur Basis Data Relasional: Merancang dan memelihara database eksplorasi multi-site menggunakan PostgreSQL dan MS Access, menjamin integritas data assay, collar, survey, dan litologi.",
           "Kepemimpinan Tim & Pelaporan Statutori: Memimpin >48 personel (6 Geologist lintas-site, surveyor, 6 rig pemboran), menyusun rencana pemboran teknis, serta pelaporan RKAB dan manajemen."

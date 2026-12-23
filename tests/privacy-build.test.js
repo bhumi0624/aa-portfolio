@@ -43,6 +43,15 @@ test('public metadata and profile use current, anonymized copy', () => {
   }
   assert.match(readFileSync(path.join(root, 'src', 'App.jsx'), 'utf8'), /requestFullCV/)
   assert.match(metadata, /favicon-48\.png/)
+  const drilling = JSON.parse(readFileSync(path.join(root, 'public', 'data', 'drilling_stats.json'), 'utf8'))
+  assert.deepEqual(drilling.grand_total, { holes: 1736, samples: 42746, meters: 39251.85, avg_recovery: 98.94 })
+  const sectionHeadYears = drilling.by_year.filter((row) => Number(row.year) >= 2022)
+  assert.equal(sectionHeadYears.reduce((sum, row) => sum + row.holes, 0), 995)
+  assert.equal(sectionHeadYears.reduce((sum, row) => sum + row.samples, 0), 28146)
+  assert.equal(Number(sectionHeadYears.reduce((sum, row) => sum + row.meters, 0).toFixed(2)), 26143.45)
+  assert.match(JSON.stringify(profile.en.key_metrics), /26,143\.45 m/)
+  assert.match(JSON.stringify(profile.en.key_metrics), /Section Head/)
+  assert.match(readFileSync(path.join(root, 'src', 'i18n.js'), 'utf8'), /Total Consolidated Drilling Dataset/)
 })
 
 test('production assets do not contain private application identifiers', () => {
