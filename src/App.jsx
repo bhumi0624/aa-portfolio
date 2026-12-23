@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Github, Globe, Mail, Moon, Sun } from 'lucide-react'
 import ProfileOverview from './components/ProfileOverview'
-import PortfolioProjects from './components/PortfolioProjects'
-import JobTracker from './components/JobTracker'
+const PortfolioProjects = lazy(() => import('./components/PortfolioProjects'))
+const JobTracker = lazy(() => import('./components/JobTracker'))
 import { GITHUB_PROFILE_URL, GITHUB_REPO_URL, UI_TEXT } from './i18n'
 
 export default function App() {
@@ -116,10 +116,10 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md"
+              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full"
             >
               <img
-                src="./icons/geonode-mark.png"
+                src={theme === 'dark' ? './brand-badge-dark.png' : './brand-badge-light.png'}
                 alt=""
                 className="h-full w-full object-contain"
                 width="32"
@@ -223,16 +223,32 @@ export default function App() {
               <ProfileOverview profile={currentProfile} lang={lang} drilling={drilling} />
             )}
             {activeTab === 'portfolio' && (
-              <PortfolioProjects drilling={drilling} lang={lang} theme={theme} />
+              <Suspense
+                fallback={(
+                  <div role="status" className="flex min-h-64 items-center justify-center text-sm text-muted">
+                    {t.loading}
+                  </div>
+                )}
+              >
+                <PortfolioProjects drilling={drilling} lang={lang} theme={theme} />
+              </Suspense>
             )}
             {isLocal && activeTab === 'tracker' && trackerData && (
-              <JobTracker
-                trackerData={trackerData}
-                onTrackerUpdated={setTrackerData}
-                bridgeAvailable={bridgeAvailable}
-                lang={lang}
-                theme={theme}
-              />
+              <Suspense
+                fallback={(
+                  <div role="status" className="flex min-h-64 items-center justify-center text-sm text-muted">
+                    {t.loading}
+                  </div>
+                )}
+              >
+                <JobTracker
+                  trackerData={trackerData}
+                  onTrackerUpdated={setTrackerData}
+                  bridgeAvailable={bridgeAvailable}
+                  lang={lang}
+                  theme={theme}
+                />
+              </Suspense>
             )}
           </>
         )}
