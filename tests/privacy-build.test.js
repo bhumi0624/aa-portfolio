@@ -19,10 +19,11 @@ before(() => {
   })
 })
 
-test('production build excludes private tracker data and includes demo data', () => {
+test('production build excludes all tracker data while local tracker data remains available', () => {
   assert.equal(existsSync(path.join(dist, 'data', 'tracker_private.json')), false)
+  assert.equal(existsSync(path.join(dist, 'data', 'tracker_demo.json')), false)
   assert.equal(existsSync(path.join(root, '.local-data', 'tracker_private.json')), true)
-  assert.equal(existsSync(path.join(dist, 'data', 'tracker_demo.json')), true)
+  assert.equal(existsSync(path.join(root, 'public', 'data', 'tracker_demo.json')), true)
 })
 
 test('production assets do not contain private application identifiers', () => {

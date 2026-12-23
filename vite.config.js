@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { existsSync, rmSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
@@ -92,8 +93,18 @@ function obsidianTrackerBridge() {
   }
 }
 
+function excludePublicTrackerDemo() {
+  return {
+    name: 'exclude-public-tracker-demo',
+    closeBundle() {
+      const demoPath = path.resolve(__dirname, 'dist/data/tracker_demo.json')
+      if (existsSync(demoPath)) rmSync(demoPath)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), obsidianTrackerBridge()],
+  plugins: [react(), obsidianTrackerBridge(), excludePublicTrackerDemo()],
   base: './',
   build: {
     rollupOptions: {

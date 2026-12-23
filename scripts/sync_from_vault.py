@@ -46,6 +46,26 @@ def clean_structure(obj):
     return obj
 
 
+def anonymize_public_text(obj):
+    replacements = (
+        ("PT. Perusahaan B", "Perusahaan B"),
+        ("PT. Perusahaan A", "Perusahaan A"),
+        ("PT. Perusahaan A", "Perusahaan A"),
+        ("PT. Perusahaan B", "Perusahaan B"),
+        ("Perusahaan A", "Perusahaan A"),
+        ("Perusahaan B", "Perusahaan B"),
+    )
+    if isinstance(obj, str):
+        for source, replacement in replacements:
+            obj = obj.replace(source, replacement)
+        return obj
+    if isinstance(obj, list):
+        return [anonymize_public_text(item) for item in obj]
+    if isinstance(obj, dict):
+        return {key: anonymize_public_text(value) for key, value in obj.items()}
+    return obj
+
+
 def serialize_dates(obj):
     if isinstance(obj, (datetime.date, datetime.datetime)):
         return obj.isoformat()
@@ -62,7 +82,7 @@ def sync_profiles():
         src = VAULT_PORTFOLIO / "data" / filename
         with open(src, "r", encoding="utf-8") as f:
             raw = yaml.safe_load(f)
-        profiles[lang] = serialize_dates(clean_structure(raw))
+        profiles[lang] = serialize_dates(anonymize_public_text(clean_structure(raw)))
 
     out = PUBLIC_DATA / "profile.json"
     with open(out, "w", encoding="utf-8") as f:
@@ -88,7 +108,7 @@ def sync_drilling():
                 continue
             rows.append(
                 {
-                    "client": client,
+                    "client": anonymize_public_text(client),
                     "year": int(r["finish drill (Year)"]),
                     "spacing": int(r["space (m)"]),
                     "holes": int(r["Distinct Count of hole id"]),
@@ -281,12 +301,12 @@ def sync_tracker():
 def sync_assets():
     PUBLIC_CV.mkdir(parents=True, exist_ok=True)
     copies = [
-        (VAULT_PORTFOLIO / "output" / "en" / "CV - Alan Afandi - Teknis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Technical-EN.pdf"),
-        (VAULT_PORTFOLIO / "output" / "en" / "CV - Alan Afandi - Minimalis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Minimalist-EN.pdf"),
-        (VAULT_PORTFOLIO / "output" / "en" / "CV - Alan Afandi - Klasik.pdf", PUBLIC_CV / "CV-Alan-Afandi-Classic-EN.pdf"),
-        (VAULT_PORTFOLIO / "output" / "id" / "CV - Alan Afandi - Teknis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Teknis-ID.pdf"),
-        (VAULT_PORTFOLIO / "output" / "id" / "CV - Alan Afandi - Minimalis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Minimalis-ID.pdf"),
-        (VAULT_PORTFOLIO / "output" / "id" / "CV - Alan Afandi - Klasik.pdf", PUBLIC_CV / "CV-Alan-Afandi-Klasik-ID.pdf"),
+        (VAULT_PORTFOLIO / "output" / "public" / "en" / "CV - Alan Afandi - Teknis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Technical-EN.pdf"),
+        (VAULT_PORTFOLIO / "output" / "public" / "en" / "CV - Alan Afandi - Minimalis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Minimalist-EN.pdf"),
+        (VAULT_PORTFOLIO / "output" / "public" / "en" / "CV - Alan Afandi - Klasik.pdf", PUBLIC_CV / "CV-Alan-Afandi-Classic-EN.pdf"),
+        (VAULT_PORTFOLIO / "output" / "public" / "id" / "CV - Alan Afandi - Teknis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Teknis-ID.pdf"),
+        (VAULT_PORTFOLIO / "output" / "public" / "id" / "CV - Alan Afandi - Minimalis.pdf", PUBLIC_CV / "CV-Alan-Afandi-Minimalis-ID.pdf"),
+        (VAULT_PORTFOLIO / "output" / "public" / "id" / "CV - Alan Afandi - Klasik.pdf", PUBLIC_CV / "CV-Alan-Afandi-Klasik-ID.pdf"),
         (VAULT_PORTFOLIO / "3.jpg", PROJECT_ROOT / "public" / "avatar.jpg"),
     ]
     copied = 0

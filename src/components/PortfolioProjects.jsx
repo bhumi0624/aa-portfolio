@@ -231,8 +231,8 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t.siteFilter}>
             {[
               { id: 'ALL', label: t.allSites },
-              { id: 'PT. Perusahaan A', label: 'PT. Perusahaan A' },
-              { id: 'PT. Perusahaan B', label: 'PT. Perusahaan B' },
+              { id: 'Perusahaan A', label: 'Perusahaan A' },
+              { id: 'Perusahaan B', label: 'Perusahaan B' },
             ].map((opt) => {
               const active = clientFilter === opt.id
               return (
@@ -330,6 +330,7 @@ export default function PortfolioProjects({ drilling, lang, theme }) {
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <p className="mt-2 max-w-prose text-xs leading-relaxed text-muted">{t.recoveryNote}</p>
           </div>
 
           <div>

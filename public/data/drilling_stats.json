@@ -64,7 +64,7 @@
   ],
   "rows": [
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2020,
       "spacing": 100,
       "holes": 5,
@@ -73,7 +73,7 @@
       "recovery": 100.0
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2020,
       "spacing": 25,
       "holes": 57,
@@ -82,7 +82,7 @@
       "recovery": 100.0
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2020,
       "spacing": 50,
       "holes": 383,
@@ -91,7 +91,7 @@
       "recovery": 100.05
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2021,
       "spacing": 25,
       "holes": 103,
@@ -100,7 +100,7 @@
       "recovery": 100.0
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2021,
       "spacing": 50,
       "holes": 115,
@@ -109,7 +109,7 @@
       "recovery": 99.56
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2022,
       "spacing": 25,
       "holes": 12,
@@ -118,7 +118,7 @@
       "recovery": 99.35
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2022,
       "spacing": 50,
       "holes": 224,
@@ -127,7 +127,7 @@
       "recovery": 98.37
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2023,
       "spacing": 25,
       "holes": 115,
@@ -136,7 +136,7 @@
       "recovery": 98.98
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2023,
       "spacing": 50,
       "holes": 131,
@@ -145,7 +145,7 @@
       "recovery": 98.04
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2024,
       "spacing": 100,
       "holes": 3,
@@ -154,7 +154,7 @@
       "recovery": 99.53
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2024,
       "spacing": 25,
       "holes": 209,
@@ -163,7 +163,7 @@
       "recovery": 98.71
     },
     {
-      "client": "PT. Perusahaan A",
+      "client": "Perusahaan A",
       "year": 2024,
       "spacing": 50,
       "holes": 55,
@@ -172,7 +172,7 @@
       "recovery": 98.68
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2021,
       "spacing": 50,
       "holes": 78,
@@ -181,7 +181,7 @@
       "recovery": 99.2
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2022,
       "spacing": 50,
       "holes": 63,
@@ -190,7 +190,7 @@
       "recovery": 97.03
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2023,
       "spacing": 25,
       "holes": 26,
@@ -199,7 +199,7 @@
       "recovery": 98.37
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2023,
       "spacing": 50,
       "holes": 128,
@@ -208,7 +208,7 @@
       "recovery": 99.03
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2024,
       "spacing": 100,
       "holes": 4,
@@ -217,7 +217,7 @@
       "recovery": 98.24
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2024,
       "spacing": 25,
       "holes": 15,
@@ -226,7 +226,7 @@
       "recovery": 99.13
     },
     {
-      "client": "PT. Perusahaan B",
+      "client": "Perusahaan B",
       "year": 2024,
       "spacing": 50,
       "holes": 10,

@@ -18,6 +18,7 @@ export default function App() {
   const [drilling, setDrilling] = useState(null)
   const [trackerData, setTrackerData] = useState(null)
   const [bridgeAvailable, setBridgeAvailable] = useState(false)
+  const isLocal = import.meta.env.DEV
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
 
@@ -47,39 +48,41 @@ export default function App() {
       setProfiles(profileJson)
       setDrilling(drillingJson)
 
-      // Check local two-way Obsidian bridge (available only on localhost `npm run dev`)
-      let localBridgeAvailable = false
-      try {
-        const healthRes = await fetch('/api/tracker/health')
-        if (healthRes.ok) {
-          const healthJson = await healthRes.json()
-          localBridgeAvailable = Boolean(healthJson?.ok)
-        }
-      } catch {
-        localBridgeAvailable = false
-      }
-      setBridgeAvailable(localBridgeAvailable)
-
-      let trackerLoaded = false
-      if (localBridgeAvailable) {
+      if (isLocal) {
+        // Local development keeps the private Obsidian tracker bridge available.
+        let localBridgeAvailable = false
         try {
-          const privateRes = await fetch('/api/tracker/data')
-          if (privateRes.ok) {
-            const privateJson = await privateRes.json()
-            if (privateJson?.applications) {
-              setTrackerData(privateJson)
-              trackerLoaded = true
-            }
+          const healthRes = await fetch('/api/tracker/health')
+          if (healthRes.ok) {
+            const healthJson = await healthRes.json()
+            localBridgeAvailable = Boolean(healthJson?.ok)
           }
         } catch {
-          // Fall back to the public anonymized sample if the local bridge cannot provide data.
+          localBridgeAvailable = false
         }
-      }
+        setBridgeAvailable(localBridgeAvailable)
 
-      if (!trackerLoaded) {
-        const demoRes = await fetch('./data/tracker_demo.json')
-        if (!demoRes.ok) throw new Error('Tracker data failed to load')
-        setTrackerData(await demoRes.json())
+        let trackerLoaded = false
+        if (localBridgeAvailable) {
+          try {
+            const privateRes = await fetch('/api/tracker/data')
+            if (privateRes.ok) {
+              const privateJson = await privateRes.json()
+              if (privateJson?.applications) {
+                setTrackerData(privateJson)
+                trackerLoaded = true
+              }
+            }
+          } catch {
+            // The local-only demo remains a fallback when the private bridge is unavailable.
+          }
+        }
+
+        if (!trackerLoaded) {
+          const demoRes = await fetch('./data/tracker_demo.json')
+          if (!demoRes.ok) throw new Error('Local tracker data failed to load')
+          setTrackerData(await demoRes.json())
+        }
       }
     } catch {
       setLoadError(true)
@@ -96,7 +99,7 @@ export default function App() {
   const tabs = [
     { id: 'profile', label: t.tabs.profile },
     { id: 'portfolio', label: t.tabs.portfolio },
-    { id: 'tracker', label: t.tabs.tracker },
+    ...(isLocal ? [{ id: 'tracker', label: t.tabs.tracker }] : []),
   ]
 
   return (
@@ -222,7 +225,7 @@ export default function App() {
             {activeTab === 'portfolio' && (
               <PortfolioProjects drilling={drilling} lang={lang} theme={theme} />
             )}
-            {activeTab === 'tracker' && (
+            {isLocal && activeTab === 'tracker' && trackerData && (
               <JobTracker
                 trackerData={trackerData}
                 onTrackerUpdated={setTrackerData}

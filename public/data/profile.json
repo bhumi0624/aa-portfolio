@@ -50,8 +50,8 @@
       "email": "alanafandi94@gmail.com",
       "linkedin": "linkedin.com/in/alan-afandi-164b68129",
       "linkedin_url": "https://www.linkedin.com/in/alan-afandi-164b68129/",
-      "portfolio": "bhumi0624.github.io/alan-career-dashboard",
-      "portfolio_url": "https://bhumi0624.github.io/alan-career-dashboard/",
+      "portfolio": "bhumi0624.github.io/aa-portfolio",
+      "portfolio_url": "https://bhumi0624.github.io/aa-portfolio/",
       "location": "South Konawe, Southeast Sulawesi, Indonesia",
       "location_short": "South Konawe, SE Sulawesi"
     },
@@ -61,7 +61,7 @@
     "summary_teknis": "Geologist with a >6-year track record blending nickel laterite and manganese exploration with modern mining computational data skills. Career progression from field Geologist to Section Head Resource Development. Specializing in exploration workflow automation, relational databases (PostgreSQL/Access), 3D modeling with Leapfrog/Surpac, and executive strategic dashboard engineering using Power BI and Advanced DAX.",
     "key_metrics": [
       {
-        "value": "26,082+ m",
+        "value": "26,143+ m",
         "label": "Total Drilling"
       },
       {
@@ -73,7 +73,7 @@
         "label": "Core Recovery"
       },
       {
-        "value": "28,240+",
+        "value": "28,146+",
         "label": "Assay Database"
       },
       {
@@ -127,28 +127,28 @@
         "id": "exp2",
         "title": "Freelance Data Analyst — Integrated Reclamation Strategic Dashboard",
         "title_short": "Freelance Data Analyst — Reclamation Dashboard",
-        "company": "Multi-Client: PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B (Perusahaan B)",
-        "company_short": "PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B",
+        "company": "Multi-Client: Perusahaan A (Perusahaan A) & Perusahaan B (Perusahaan B)",
+        "company_short": "Perusahaan A (Perusahaan A) & Perusahaan B",
         "location": "",
         "location_short": "",
         "date": "May – June 2026",
         "date_short": "May – Jun 2026",
         "type": "normal",
         "bullets": [
-          "Developed an Integrated Reclamation Strategic Dashboard (Perusahaan A & Perusahaan B) — an automated operational management platform for real-time monitoring of physical and financial progress across 1,789.70 hectares of mine reclamation area.",
+          "Developed an Integrated Reclamation Strategic Dashboard (Perusahaan A & Perusahaan B) — an operational management platform for monitoring physical and financial progress across 1,789.70 hectares of mine reclamation area, with dashboard views updated automatically after the workbook is refreshed.",
           "Designed Executive & Operational Strategic dashboards using Power Pivot (Excel) and Advanced DAX, leveraging AI Tools for data cleaning automation, predictive algorithm formulation, and technical documentation.",
-          "Delivered immediate KPI visibility for management — real-time tracking of mine reclamation guarantee (Jamrek) compliance targets and consolidated progress (Target: 37.45%).",
+          "Delivered KPI visibility for management to track mine reclamation guarantee (Jamrek) compliance targets and consolidated progress (Target: 37.45%) using refreshed workbook data.",
           "Provided early detection of Trend Gap (reclamation area deficit) and remaining cost forecasting (Forecast COGS) integrating market price benchmarks, inflation variables, and FIFO stock inventory logic.",
           "Synchronized team operational capacity with target schedules using dynamic algorithms to ensure on-schedule achievement of annual reclamation targets (December 31, 2026)."
         ],
         "bullets_short": [
-          "Developed automated platform monitoring real-time reclamation across 1,789.70 hectares.",
+          "Developed an automated platform for monitoring reclamation across 1,789.70 hectares using refreshed workbook data.",
           "Designed executive dashboards using Power Pivot & Advanced DAX.",
           "Instant KPI visibility for reclamation guarantee (Jamrek) compliance and progress.",
           "Early warning of deficit area trends & remaining cost forecasting (COGS) with FIFO logic."
         ],
         "bullets_teknis": [
-          "Dashboard Architecture: Engineered automated operational platform monitoring physical and financial reclamation progress across 1,789.70 hectares in real time.",
+          "Dashboard Architecture: Engineered an automated operational platform for monitoring physical and financial reclamation progress across 1,789.70 hectares, with views updated after workbook refresh.",
           "Computational Modeling: Formulated Advanced DAX metrics in Power Pivot (Excel) leveraging AI workflows for data cleansing and predictive models.",
           "Financial & Inventory Analytics: Quantified area backlog trends and remaining cost projections (COGS) factoring in inflation and FIFO stock movement.",
           "Operational Synchronization: Built dynamic resource-balancing algorithms aligning team capacity against the December 31, 2026 target."
@@ -176,15 +176,15 @@
         "id": "exp3",
         "title": "Section Head Resource Development",
         "title_short": "Section Head Resource Development",
-        "company": "PT. Perusahaan A & PT. Perusahaan B",
-        "company_short": "PT. Perusahaan A",
+        "company": "Perusahaan A & Perusahaan B",
+        "company_short": "Perusahaan A",
         "location": "Multi-Site (Wulu, Central Buton & Dongkala, Bombana)",
         "location_short": "Central Buton",
         "date": "January 2022 – December 2024",
         "date_short": "Jan 2022 – Dec 2024",
         "type": "normal",
         "bullets": [
-          "Managed simultaneous exploration programs for 2 companies (Perusahaan A & Perusahaan B) across 2 sites, encompassing 995 drill holes, 28,240 samples, and 26,082.45 meters of drilling with an average core recovery of 98.5%.",
+          "Managed simultaneous exploration programs for 2 companies (Perusahaan A & Perusahaan B) across 2 sites, encompassing 995 drill holes, 28,146 samples, and 26,143.45 meters of drilling with an average core recovery of 98.5%.",
           "Led a cross-site exploration team of 6 Geologists and 6 drilling rigs (totaling >48 personnel), coordinating with survey supervisors and surveyors.",
           "Processed and visualized exploration data using ArcGIS and Leapfrog, producing geological models that improved resource confidence.",
           "Identified potential areas for mineral resource development, contributing to new exploration targets.",
@@ -199,7 +199,7 @@
           "Exploration database engineering utilizing PostgreSQL & MS Access."
         ],
         "bullets_teknis": [
-          "Massive Drilling Campaign Oversight: Directed simultaneous exploration programs across 2 concessions (Perusahaan A & Perusahaan B) comprising 995 drill holes, 26,082.45 m drilled, and 28,240 samples with an average core recovery of 98.5%.",
+          "Massive Drilling Campaign Oversight: Directed simultaneous exploration programs across 2 concessions (Perusahaan A & Perusahaan B) comprising 995 drill holes, 26,143.45 m drilled, and 28,146 samples with an average core recovery of 98.5%.",
           "3D Geological Modeling & Resources: Constructed 3D implicit geological models and domain wireframes using Leapfrog Geo and ArcGIS, elevating resource classification confidence.",
           "Relational Database Engineering: Architected and maintained centralized multi-concession databases using PostgreSQL and MS Access, enforcing integrity across collar, survey, assay, and lithology tables.",
           "Cross-Site Leadership & Statutory Compliance: Led >48 personnel (6 site geologists, survey teams, 6 drilling rigs), authored drilling procedures, and compiled statutory RKAB and executive reports."
@@ -209,8 +209,8 @@
         "id": "exp4",
         "title": "Wellsite Geologist",
         "title_short": "Wellsite Geologist",
-        "company": "PT. Perusahaan A",
-        "company_short": "PT. Perusahaan A",
+        "company": "Perusahaan A",
+        "company_short": "Perusahaan A",
         "location": "Wulu Site, Central Buton",
         "location_short": "Central Buton",
         "date": "January 2021 – January 2022",
@@ -420,8 +420,8 @@
       "email": "alanafandi94@gmail.com",
       "linkedin": "linkedin.com/in/alan-afandi-164b68129",
       "linkedin_url": "https://www.linkedin.com/in/alan-afandi-164b68129/",
-      "portfolio": "bhumi0624.github.io/alan-career-dashboard",
-      "portfolio_url": "https://bhumi0624.github.io/alan-career-dashboard/",
+      "portfolio": "bhumi0624.github.io/aa-portfolio",
+      "portfolio_url": "https://bhumi0624.github.io/aa-portfolio/",
       "location": "Konawe Selatan, Sulawesi Tenggara",
       "location_short": "Konawe Selatan, Sultra"
     },
@@ -431,7 +431,7 @@
     "summary_teknis": "Geologist dengan rekam jejak >6 tahun yang memadukan eksplorasi nikel laterit dan mangan dengan keahlian komputasi data tambang modern. Progresi karir dari Geologist lapangan hingga Section Head Resource Development. Mengkhususkan diri pada otomatisasi alur kerja eksplorasi, basis data relasional (PostgreSQL/Access), pemodelan 3D Leapfrog/Surpac, dan pengembangan dashboard analitik eksekutif berbasis Power BI dan Advanced DAX.",
     "key_metrics": [
       {
-        "value": "26.082+ m",
+        "value": "26.143+ m",
         "label": "Total Pemboran"
       },
       {
@@ -443,7 +443,7 @@
         "label": "Core Recovery"
       },
       {
-        "value": "28.240+",
+        "value": "28.146+",
         "label": "Database Sampel"
       },
       {
@@ -497,28 +497,28 @@
         "id": "exp2",
         "title": "Freelance Data Analyst — Integrated Reclamation Strategic Dashboard",
         "title_short": "Freelance Data Analyst — Reclamation Dashboard",
-        "company": "Multi-Client: PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B (Perusahaan B)",
-        "company_short": "PT. Perusahaan A (Perusahaan A) & PT. Perusahaan B",
+        "company": "Multi-Client: Perusahaan A (Perusahaan A) & Perusahaan B (Perusahaan B)",
+        "company_short": "Perusahaan A (Perusahaan A) & Perusahaan B",
         "location": "",
         "location_short": "",
         "date": "Mei – Juni 2026",
         "date_short": "Mei – Jun 2026",
         "type": "normal",
         "bullets": [
-          "Mengembangkan Integrated Reclamation Strategic Dashboard (Perusahaan A & Perusahaan B) — platform manajemen operasional otomatis untuk memantau progres fisik dan finansial reklamasi lahan seluas 1.789,70 hektare secara real-time.",
+          "Mengembangkan Integrated Reclamation Strategic Dashboard (Perusahaan A & Perusahaan B) — platform manajemen operasional untuk memantau progres fisik dan finansial reklamasi lahan seluas 1.789,70 hektare, dengan tampilan yang diperbarui otomatis setelah data di-refresh.",
           "Merancang dashboard Executive & Operational Strategic menggunakan Power Pivot (Excel) dan Advanced DAX, dengan integrasi AI Tools untuk pembersihan data, formulasi algoritma prediktif, dan dokumentasi teknis.",
           "Menghasilkan visibilitas KPI bagi manajemen — monitoring kepatuhan target lingkungan (Jamrek) dan progres gabungan (Target: 37,45%) secara instan.",
           "Menyediakan deteksi dini Trend Gap (hutang luasan) dan forecasting sisa biaya (Forecast COGS) dengan integrasi harga pasar, variabel inflasi, dan logika stok FIFO.",
           "Menyinkronkan kapasitas tim dengan target waktu melalui algoritma dinamis untuk memastikan pencapaian target reklamasi tahunan (31 Desember 2026)."
         ],
         "bullets_short": [
-          "Mengembangkan platform pemantau reklamasi seluas 1.789,70 hektare real-time.",
+          "Mengembangkan platform otomatis untuk memantau reklamasi seluas 1.789,70 hektare berdasarkan data hasil refresh.",
           "Merancang dashboard eksekutif berbasis Power Pivot & Advanced DAX.",
           "Visibilitas KPI instan untuk kepatuhan Jamrek dan progres reklamasi.",
           "Deteksi dini trend deficit area & forecasting biaya (COGS) stok FIFO."
         ],
         "bullets_teknis": [
-          "Arsitektur Dashboard: Mengembangkan platform manajemen otomatis pemantauan progres reklamasi seluas 1.789,70 hektare secara real-time.",
+          "Arsitektur Dashboard: Mengembangkan platform manajemen otomatis untuk pemantauan progres reklamasi seluas 1.789,70 hektare, dengan tampilan diperbarui setelah data di-refresh.",
           "Model Komputasi: Merancang formulasi Advanced DAX pada Power Pivot (Excel) dengan optimasi alur kerja AI untuk data cleaning dan prediktif.",
           "Analisis Keuangan & Stok: Menghitung trend hutang luasan dan forecasting sisa biaya (COGS) dengan variabel inflasi dan pergerakan stok FIFO.",
           "Sinkronisasi Operasional: Membangun algoritma penyeimbang kapasitas tim vs target tenggat 31 Desember 2026."
@@ -546,15 +546,15 @@
         "id": "exp3",
         "title": "Section Head Resource Development",
         "title_short": "Section Head Resource Development",
-        "company": "PT. Perusahaan A & PT. Perusahaan B",
-        "company_short": "PT. Perusahaan A",
+        "company": "Perusahaan A & Perusahaan B",
+        "company_short": "Perusahaan A",
         "location": "Multi-Site (Wulu, Buton Tengah & Dongkala, Bombana)",
         "location_short": "Buton Tengah",
         "date": "Januari 2022 – Desember 2024",
         "date_short": "Jan 2022 – Des 2024",
         "type": "normal",
         "bullets": [
-          "Mengelola program eksplorasi simultan untuk 2 perusahaan (Perusahaan A & Perusahaan B) di 2 site, mencakup 995 titik bor, 28.240 sampel, dan 26.082,45 meter pemboran dengan rata-rata core recovery 98,5%.",
+          "Mengelola program eksplorasi simultan untuk 2 perusahaan (Perusahaan A & Perusahaan B) di 2 site, mencakup 995 titik bor, 28.146 sampel, dan 26.143,45 meter pemboran dengan rata-rata core recovery 98,5%.",
           "Memimpin tim eksplorasi lintas site yang terdiri dari 6 Geologist dan 6 rig pemboran (total >48 personel), serta berkoordinasi dengan supervisor survei dan surveyor.",
           "Melakukan pengolahan dan visualisasi data eksplorasi menggunakan ArcGIS dan Leapfrog, menghasilkan model geologi yang meningkatkan keyakinan sumber daya.",
           "Menentukan area potensial untuk pengembangan sumber daya mineral, berkontribusi pada penambahan target eksplorasi baru.",
@@ -569,7 +569,7 @@
           "Manajemen database eksplorasi menggunakan PostgreSQL & MS Access."
         ],
         "bullets_teknis": [
-          "Supervisi Kampanye Pemboran Masif: Mengarahkan program eksplorasi simultan 2 IUP (Perusahaan A & Perusahaan B) mencakup 995 titik bor, 26.082,45 m, dan 28.240 sampel dengan rata-rata core recovery 98,5%.",
+          "Supervisi Kampanye Pemboran Masif: Mengarahkan program eksplorasi simultan 2 IUP (Perusahaan A & Perusahaan B) mencakup 995 titik bor, 26.143,45 m, dan 28.146 sampel dengan rata-rata core recovery 98,5%.",
           "Pemodelan Geologi 3D & Sumber Daya: Membangun model geologi 3D implisit dan interpretasi zonasi laterit dengan Leapfrog Geo dan ArcGIS, meningkatkan confidence level estimasi sumber daya.",
           "Arsitektur Basis Data Relasional: Merancang dan memelihara database eksplorasi multi-site menggunakan PostgreSQL dan MS Access, menjamin integritas data assay, collar, survey, dan litologi.",
           "Kepemimpinan Tim & Pelaporan Statutori: Memimpin >48 personel (6 Geologist lintas-site, surveyor, 6 rig pemboran), menyusun rencana pemboran teknis, serta pelaporan RKAB dan manajemen."
@@ -579,8 +579,8 @@
         "id": "exp4",
         "title": "Wellsite Geologist",
         "title_short": "Wellsite Geologist",
-        "company": "PT. Perusahaan A",
-        "company_short": "PT. Perusahaan A",
+        "company": "Perusahaan A",
+        "company_short": "Perusahaan A",
         "location": "Site Wulu, Buton Tengah",
         "location_short": "Buton Tengah",
         "date": "Januari 2021 – Januari 2022",

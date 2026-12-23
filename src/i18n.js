@@ -1,5 +1,5 @@
 export const GITHUB_PROFILE_URL = 'https://github.com/bhumi0624'
-export const GITHUB_REPO_URL = 'https://github.com/bhumi0624/alan-career-dashboard'
+export const GITHUB_REPO_URL = 'https://github.com/bhumi0624/aa-portfolio'
 
 export const UI_TEXT = {
   en: {
@@ -49,7 +49,7 @@ export const UI_TEXT = {
     portfolio: {
       liveBadge: 'Live Data Portfolio (Real Aggregated Dataset)',
       drillingTitle: 'Nickel Laterite Drilling & Core Recovery Analytics (2020–2024)',
-      drillingSub: 'Multi-concession exploration performance across PT. Perusahaan A & PT. Perusahaan B.',
+      drillingSub: 'Multi-concession exploration performance across two anonymized mining companies.',
       siteFilter: 'Drilling site filter',
       allSites: 'All Sites',
       drillHoles: 'Drill Holes',
@@ -57,6 +57,7 @@ export const UI_TEXT = {
       assaySamples: 'Assay Samples',
       weightedRecovery: 'Weighted Recovery',
       annualChart: 'Annual Drilling Meterage (m) & Core Recovery (%)',
+      recoveryNote: 'The 2020 recovery figure above 100% comes from historical data recorded before Power Query QA/QC was applied. A data-entry error is possible; the source value is shown without correction.',
       spacingChart: 'Sample Volume by Drill Spacing',
       chartMeters: 'Meters Drilled',
       chartRecovery: 'Recovery (%)',
@@ -248,7 +249,7 @@ export const UI_TEXT = {
     portfolio: {
       liveBadge: 'Portofolio Data Langsung (Dataset Agregat Nyata)',
       drillingTitle: 'Analitik Pemboran Nikel Laterit & Core Recovery (2020–2024)',
-      drillingSub: 'Performa eksplorasi lintas IUP pada PT. Perusahaan A & PT. Perusahaan B.',
+      drillingSub: 'Performa eksplorasi lintas IUP pada dua perusahaan tambang yang disamarkan.',
       siteFilter: 'Filter site pemboran',
       allSites: 'Semua Site',
       drillHoles: 'Titik Bor',
@@ -256,6 +257,7 @@ export const UI_TEXT = {
       assaySamples: 'Sampel Assay',
       weightedRecovery: 'Rata-rata Recovery',
       annualChart: 'Meterage Pemboran Tahunan (m) & Core Recovery (%)',
+      recoveryNote: 'Nilai recovery 2020 yang melebihi 100% berasal dari data historis sebelum QA/QC menggunakan Power Query diterapkan. Kemungkinan ada kesalahan input; angka sumber tetap ditampilkan tanpa dikoreksi.',
       spacingChart: 'Volume Sampel per Spasi Bor',
       chartMeters: 'Meter Bor',
       chartRecovery: 'Recovery (%)',
