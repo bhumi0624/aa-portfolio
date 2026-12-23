@@ -79,6 +79,7 @@ export default function ProfileOverview({ profile, lang, drilling }) {
     trainings,
     skills,
     languages,
+    references,
   } = profile
   const cvButtons = CV_DOWNLOADS[lang] || CV_DOWNLOADS.en
 
@@ -429,6 +430,26 @@ export default function ProfileOverview({ profile, lang, drilling }) {
               ))}
             </dl>
           </div>
+
+          {references?.length > 0 && (
+            <section className="border-t border-line pt-5" aria-labelledby="professional-references-title">
+              <h2 id="professional-references-title" className={SECTION_LABEL}>{t.references}</h2>
+              <ul className="mt-3 space-y-4">
+                {references.map((reference, index) => (
+                  <li key={`${reference.name}-${index}`}>
+                    <h3 className="text-sm font-semibold leading-snug text-ink">{reference.name}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{reference.title}</p>
+                    {reference.organization && (
+                      <p className="text-xs leading-relaxed text-muted">{reference.organization}</p>
+                    )}
+                    {reference.relationship && (
+                      <p className="mt-1 text-xs font-medium text-accent">{reference.relationship}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </aside>
       </div>
     </div>
