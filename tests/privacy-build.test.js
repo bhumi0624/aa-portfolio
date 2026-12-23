@@ -34,6 +34,9 @@ test('public metadata and profile use current, anonymized copy', () => {
   const publicText = JSON.stringify(profile)
   assert.doesNotMatch(publicText, /Arga Morini|\bAMI\b|\bAMO\b/)
   assert.doesNotMatch(publicText, /Perusahaan A \(Perusahaan A\)|Perusahaan B \(Perusahaan B\)/)
+  for (const locale of Object.values(profile)) assert.equal('phone' in locale.personal, false)
+  assert.match(readFileSync(path.join(root, 'src', 'App.jsx'), 'utf8'), /requestFullCV/)
+  assert.match(metadata, /favicon-48\.png/)
 })
 
 test('production assets do not contain private application identifiers', () => {

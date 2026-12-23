@@ -83,7 +83,9 @@ def sync_profiles():
         src = VAULT_PORTFOLIO / "data" / filename
         with open(src, "r", encoding="utf-8") as f:
             raw = yaml.safe_load(f)
-        profiles[lang] = serialize_dates(anonymize_public_text(clean_structure(raw)))
+        public_profile = serialize_dates(anonymize_public_text(clean_structure(raw)))
+        public_profile.get("personal", {}).pop("phone", None)
+        profiles[lang] = public_profile
 
     out = PUBLIC_DATA / "profile.json"
     with open(out, "w", encoding="utf-8") as f:

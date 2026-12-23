@@ -146,10 +146,12 @@ export default function ProfileOverview({ profile, lang, drilling }) {
                 )}
               </button>
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
-              <span className="tabular-nums">{personal.phone}</span>
-            </span>
+            {personal.phone && (
+              <span className="inline-flex items-center gap-1.5">
+                <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span className="tabular-nums">{personal.phone}</span>
+              </span>
+            )}
             <a
               href={personal.linkedin_url}
               target="_blank"

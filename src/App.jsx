@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Github, Globe, Moon, Sun } from 'lucide-react'
+import { Github, Globe, Mail, Moon, Sun } from 'lucide-react'
 import ProfileOverview from './components/ProfileOverview'
 import PortfolioProjects from './components/PortfolioProjects'
 import JobTracker from './components/JobTracker'
@@ -237,6 +237,16 @@ export default function App() {
           </>
         )}
       </main>
+
+      {currentProfile?.personal?.email && (!isLocal || activeTab !== 'tracker') && (
+        <a
+          href={`mailto:${currentProfile.personal.email}?subject=${encodeURIComponent(lang === 'id' ? 'Permintaan CV lengkap — Alan Afandi' : 'Request for full CV — Alan Afandi')}&body=${encodeURIComponent(lang === 'id' ? 'Halo Alan, saya ingin meminta CV lengkap untuk keperluan rekrutmen.\n\nNama: \nPerusahaan: \nPosisi: ' : 'Hello Alan, I would like to request your full CV for recruitment purposes.\n\nName: \nCompany: \nPosition: ')}`}
+          className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-3 text-sm font-semibold text-white shadow-md transition-colors duration-150 hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:bottom-28 lg:right-6"
+        >
+          <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {t.requestFullCV}
+        </a>
+      )}
 
       <footer className="mt-16 border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
